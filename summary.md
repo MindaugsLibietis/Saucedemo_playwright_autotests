@@ -6,7 +6,7 @@
 
 | Total Tests | Passed ✅ | Failed ❌ | Flaky ⚠️ | Skipped ⏭️ | Duration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **87** | 84 | 1 | 2 | 0 | 102.68s |
+| **87** | 85 | 1 | 1 | 0 | 93.40s |
 
 #### 🔍 Failed Tests Details
 
@@ -41,18 +41,6 @@ Error: expect(received).toBeGreaterThan(expected)
 
 Expected: > 0
 Received:   0
-Error: expect(received).toBeGreaterThan(expected)
-
-Expected: > 0
-Received:   0
-```
-
-</details>
-
-<details>
-<summary><b>3. Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
-
-```
 Error: expect(received).toBeGreaterThan(expected)
 
 Expected: > 0
