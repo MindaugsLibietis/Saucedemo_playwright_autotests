@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const reportPath = path.join(__dirname, '../playwright-report/results.json');
+const historyPath = path.join(__dirname, '../playwright-report/history.json');
 const outputPath = path.join(__dirname, '../playwright-report/summary.md');
 
 try {
@@ -14,7 +15,7 @@ try {
   const data = JSON.parse(rawData);
 
   const stats = data.stats || {};
-  const durationSec = ( (stats.duration || 0) / 1000 ).toFixed(2);
+  const durationSec = ((stats.duration || 0) / 1000).toFixed(2);
   const passed = stats.expected || 0;
   const failed = stats.unexpected || 0;
   const flaky = stats.flaky || 0;
@@ -31,6 +32,155 @@ try {
     liveReportLink = `\n* 🔗 **[View Live HTML Report with Screenshots](${pagesUrl})**`;
   }
 
+  // 1. Previous Run Comparison
+  let historyData = null;
+  if (fs.existsSync(historyPath)) {
+    try {
+      historyData = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+    } catch (e) {
+      console.warn('Could not parse history.json', e);
+    }
+  }
+
+  let trendTable = '';
+  if (historyData) {
+    const diffTotal = total - (historyData.total || 0);
+    const diffPassed = passed - (historyData.passed || 0);
+    const diffFailed = failed - (historyData.failed || 0);
+    const diffDuration = (parseFloat(durationSec) - parseFloat(historyData.durationSec || 0)).toFixed(2);
+
+    const formatDiff = (num, lowerIsBetter = false) => {
+      if (num === 0) return '0 ➖';
+      const sign = num > 0 ? `+${num}` : `${num}`;
+      return (lowerIsBetter ? num < 0 : num > 0) ? `${sign} 🟢` : `${sign} 🔴`;
+    };
+
+    trendTable = `#### 📊 Trend vs Previous Run
+| Metric | Previous | Current | Difference |
+| :--- | :---: | :---: | :---: |
+| **Total Tests** | ${historyData.total || 0} | ${total} | ${formatDiff(diffTotal)} |
+| **Passed** ✅ | ${historyData.passed || 0} | ${passed} | ${formatDiff(diffPassed)} |
+| **Failed** ❌ | ${historyData.failed || 0} | ${failed} | ${formatDiff(diffFailed, true)} |
+| **Duration** ⏱️ | ${historyData.durationSec || 0}s | ${durationSec}s | ${diffDuration > 0 ? `+${diffDuration}s 🟡` : `${diffDuration}s 🟢`} |
+
+`;
+  }
+
+  // Save current run stats for future comparison
+  const currentRunInfo = {
+    timestamp: new Date().toISOString(),
+    total,
+    passed,
+    failed,
+    flaky,
+    skipped,
+    durationSec
+  };
+  fs.writeFileSync(historyPath, JSON.stringify(currentRunInfo, null, 2), 'utf8');
+
+  // 2. Mermaid Pie Chart ("Pizza" Chart)
+  let pieChart = `#### 🍕 Test Results Breakdown
+\`\`\`mermaid
+pie title Test Pass Rate
+`;
+  if (passed > 0) pieChart += `    "Passed ✅" : ${passed}\n`;
+  if (failed > 0) pieChart += `    "Failed ❌" : ${failed}\n`;
+  if (flaky > 0) pieChart += `    "Flaky ⚠️" : ${flaky}\n`;
+  if (skipped > 0) pieChart += `    "Skipped ⏭️" : ${skipped}\n`;
+  pieChart += `\`\`\`\n\n`;
+
+  // 3. Collect Test Actions Matrix across Browsers
+  const testMatrix = new Map();
+  const failures = [];
+
+  function getStatusIcon(status) {
+    switch (status) {
+      case 'expected':
+      case 'passed':
+        return '✅';
+      case 'unexpected':
+      case 'failed':
+        return '❌';
+      case 'flaky':
+        return '⚠️';
+      case 'skipped':
+        return '⏭️';
+      default:
+        return '❓';
+    }
+  }
+
+  function processSuite(suite, parentSuiteTitle = '') {
+    const currentSuiteTitle = suite.title
+      ? (parentSuiteTitle ? `${parentSuiteTitle} › ${suite.title}` : suite.title)
+      : parentSuiteTitle;
+
+    if (suite.specs) {
+      for (const spec of suite.specs) {
+        const specTitle = spec.title;
+        const key = `${currentSuiteTitle} > ${specTitle}`;
+
+        if (!testMatrix.has(key)) {
+          testMatrix.set(key, {
+            title: specTitle,
+            suite: currentSuiteTitle,
+            projects: {}
+          });
+        }
+
+        const specEntry = testMatrix.get(key);
+
+        for (const test of spec.tests) {
+          const projName = (test.projectName || 'default').toLowerCase();
+          const testStatus = test.status || (test.results && test.results[0] ? test.results[0].status : 'unknown');
+          specEntry.projects[projName] = getStatusIcon(testStatus);
+
+          if (test.status === 'unexpected' || (test.results && test.results.some(r => r.status === 'failed'))) {
+            const errors = test.results
+              ? test.results
+                  .map(r => r.error?.message)
+                  .filter(Boolean)
+                  .join('\n')
+              : '';
+            failures.push({
+              title: `[${test.projectName}] ${currentSuiteTitle ? currentSuiteTitle + ' > ' : ''}${specTitle}`,
+              error: errors || 'Unknown execution error'
+            });
+          }
+        }
+      }
+    }
+
+    if (suite.suites) {
+      for (const subSuite of suite.suites) {
+        processSuite(subSuite, currentSuiteTitle);
+      }
+    }
+  }
+
+  if (data.suites) {
+    data.suites.forEach(s => processSuite(s));
+  }
+
+  // Build Matrix Table grouped by Suite
+  let matrixTable = `#### 🧪 Test Actions Matrix (Ordered by Test Actions)
+
+| Test Action / Scenario | Chromium | Firefox | WebKit |
+| :--- | :---: | :---: | :---: |
+`;
+
+  testMatrix.forEach((entry) => {
+    const chromeStatus = entry.projects['chromium'] || '➖';
+    const firefoxStatus = entry.projects['firefox'] || '➖';
+    const webkitStatus = entry.projects['webkit'] || '➖';
+    const cleanSuite = entry.suite.replace(/^tests[/\\][^›]+\s*›\s*/, '');
+    const displayTitle = cleanSuite ? `**${cleanSuite}**<br/>${entry.title}` : entry.title;
+    matrixTable += `| ${displayTitle} | ${chromeStatus} | ${firefoxStatus} | ${webkitStatus} |\n`;
+  });
+
+  matrixTable += `\n`;
+
+  // Build Final Markdown Output
   let markdown = `### 🎭 Playwright Test Run Summary
 
 * **Run Status:** ${statusEmoji}
@@ -40,45 +190,11 @@ try {
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **${total}** | ${passed} | ${failed} | ${flaky} | ${skipped} | ${durationSec}s |
 
-`;
-
-  // Collect failed tests details if any exist
-  const failures = [];
-  
-  function findFailures(suite) {
-    if (suite.specs) {
-      for (const spec of suite.specs) {
-        for (const test of spec.tests) {
-          if (test.status === 'unexpected' || (test.results && test.results.some(r => r.status === 'failed'))) {
-            const errors = test.results
-              ? test.results
-                  .map(r => r.error?.message)
-                  .filter(Boolean)
-                  .join('\n')
-              : '';
-            failures.push({
-              title: `${suite.title ? suite.title + ' > ' : ''}${spec.title}`,
-              error: errors || 'Unknown execution error'
-            });
-          }
-        }
-      }
-    }
-    if (suite.suites) {
-      for (const subSuite of suite.suites) {
-        findFailures(subSuite);
-      }
-    }
-  }
-
-  if (data.suites) {
-    data.suites.forEach(findFailures);
-  }
+${pieChart}${trendTable}${matrixTable}`;
 
   if (failures.length > 0) {
     markdown += `#### 🔍 Failed Tests Details\n\n`;
     failures.forEach((failure, index) => {
-      // Clean up terminal escape sequences/colors from error messages
       const cleanError = failure.error.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, '');
       markdown += `<details>
 <summary><b>${index + 1}. ${failure.title}</b></summary>
