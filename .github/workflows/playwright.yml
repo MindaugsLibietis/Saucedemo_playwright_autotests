@@ -1,13 +1,17 @@
 name: Playwright Tests
 on:
   push:
-    branches: [ main, master ]
+    branches-ignore: [ gh-pages ]
   pull_request:
-    branches: [ main, master ]
   schedule:
     # Run every Monday at 5:17 AM UTC ->> 8:17 AM EEST
     - cron: '17 5 * * 1'
   workflow_dispatch:
+
+# A newer run for the same branch/PR (and event) cancels the older one still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -42,21 +46,38 @@ jobs:
     - name: Add Job Summary
       if: ${{ !cancelled() }}
       run: cat playwright-report/summary.md >> $GITHUB_STEP_SUMMARY
+    # Site layout: dashboard at the root, full Playwright report under /report/.
+    # history.json stays at the root so the next run can download it.
+    - name: Assemble Report Site
+      if: ${{ !cancelled() }}
+      run: |
+        mkdir -p site/report
+        cp -r playwright-report/. site/report/
+        mv site/report/dashboard.html site/index.html
+        mv site/report/history.json site/history.json
     - name: Post PR Comment
       uses: marocchino/sticky-pull-request-comment@v2
       if: always() && github.event_name == 'pull_request'
       with:
         path: playwright-report/summary.md
+    # Only main publishes the public report, so feature branches can't overwrite it.
     - name: Deploy Report to GitHub Pages
       uses: peaceiris/actions-gh-pages@v4
-      if: ${{ !cancelled() }}
+      if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./playwright-report
+        publish_dir: ./site
+    # Artifact names can't contain '/', so sanitize branch names like 'feature/foo'.
+    - name: Compute Report Artifact Name
+      id: artifact
+      if: ${{ !cancelled() }}
+      env:
+        REF_LABEL: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}
+      run: echo "name=playwright-report-${REF_LABEL//[\/:*?\"<>|]/-}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
-        name: playwright-report
-        path: playwright-report/
+        name: ${{ steps.artifact.outputs.name }}
+        path: site/
         retention-days: 30
         

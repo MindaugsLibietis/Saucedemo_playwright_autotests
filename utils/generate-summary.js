@@ -1,9 +1,14 @@
 const fs = require('fs');
 const path = require('path');
+const { buildDashboardHtml } = require('./dashboard-html');
+
+// How many past runs the dashboard trend keeps.
+const HISTORY_LIMIT = 20;
 
 const reportPath = path.join(__dirname, '../playwright-report/results.json');
 const historyPath = path.join(__dirname, '../playwright-report/history.json');
 const outputPath = path.join(__dirname, '../playwright-report/summary.md');
+const dashboardPath = path.join(__dirname, '../playwright-report/dashboard.html');
 
 try {
   if (!fs.existsSync(reportPath)) {
@@ -33,14 +38,17 @@ try {
   }
 
   // 1. Previous Run Comparison
-  let historyData = null;
+  // history.json used to hold a single run object; it is now a list of runs (oldest first).
+  let history = [];
   if (fs.existsSync(historyPath)) {
     try {
-      historyData = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+      const parsed = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+      history = (Array.isArray(parsed) ? parsed : [parsed]).filter(h => h && typeof h.total === 'number');
     } catch (e) {
       console.warn('Could not parse history.json', e);
     }
   }
+  const historyData = history.length ? history[history.length - 1] : null;
 
   let trendTable = '';
   if (historyData) {
@@ -67,6 +75,7 @@ try {
   }
 
   // Save current run stats for future comparison
+  const serverUrl = process.env.GITHUB_SERVER_URL || 'https://github.com';
   const currentRunInfo = {
     timestamp: new Date().toISOString(),
     total,
@@ -74,9 +83,13 @@ try {
     failed,
     flaky,
     skipped,
-    durationSec
+    durationSec,
+    branch: process.env.GITHUB_REF_NAME || null,
+    sha: process.env.GITHUB_SHA || null,
+    runUrl: repo && process.env.GITHUB_RUN_ID ? `${serverUrl}/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}` : null
   };
-  fs.writeFileSync(historyPath, JSON.stringify(currentRunInfo, null, 2), 'utf8');
+  const newHistory = [...history, currentRunInfo].slice(-HISTORY_LIMIT);
+  fs.writeFileSync(historyPath, JSON.stringify(newHistory, null, 2), 'utf8');
 
   // 2. Mermaid Pie Chart ("Pizza" Chart)
   let pieChart = `#### 🍕 Test Results Breakdown
@@ -92,6 +105,8 @@ pie title Test Pass Rate
   // 3. Collect Test Actions Matrix across Browsers
   const testMatrix = new Map();
   const failures = [];
+  // Raw per-browser statuses for the dashboard (the Markdown table uses icons).
+  const normalizeStatus = (status) => ({ expected: 'passed', unexpected: 'failed' }[status] || status);
 
   function getStatusIcon(status) {
     switch (status) {
@@ -124,7 +139,8 @@ pie title Test Pass Rate
           testMatrix.set(key, {
             title: specTitle,
             suite: currentSuiteTitle,
-            projects: {}
+            projects: {},
+            results: {}
           });
         }
 
@@ -134,6 +150,7 @@ pie title Test Pass Rate
           const projName = (test.projectName || 'default').toLowerCase();
           const testStatus = test.status || (test.results && test.results[0] ? test.results[0].status : 'unknown');
           specEntry.projects[projName] = getStatusIcon(testStatus);
+          specEntry.results[projName] = normalizeStatus(testStatus);
 
           if (test.status === 'unexpected' || (test.results && test.results.some(r => r.status === 'failed'))) {
             const errors = test.results
@@ -143,6 +160,7 @@ pie title Test Pass Rate
                   .join('\n')
               : '';
             failures.push({
+              status: normalizeStatus(testStatus),
               title: `[${test.projectName}] ${currentSuiteTitle ? currentSuiteTitle + ' > ' : ''}${specTitle}`,
               error: errors || 'Unknown execution error'
             });
@@ -211,6 +229,28 @@ ${cleanError}
 
   fs.writeFileSync(outputPath, markdown, 'utf8');
   console.log('Markdown summary successfully created at ' + outputPath);
+
+  // Dashboard page for GitHub Pages. The workflow serves it at the site root
+  // and moves the Playwright HTML report to ./report/.
+  const stripAnsi = (text) => text.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, '');
+  const dashboardTests = [...testMatrix.values()].map(entry => {
+    // Suite path looks like "login.spec.ts › SauceDemo - Login Tests".
+    const [file, ...rest] = entry.suite.split(' › ');
+    return { file, group: rest.join(' › '), title: entry.title, results: entry.results };
+  });
+  const dashboardFailures = failures.map(f => ({
+    title: (f.status === 'flaky' ? '(flaky) ' : '') + f.title,
+    error: stripAnsi(f.error)
+  }));
+  const html = buildDashboardHtml({
+    run: currentRunInfo,
+    history: newHistory,
+    tests: dashboardTests,
+    failures: dashboardFailures,
+    reportHref: process.env.DASHBOARD_REPORT_HREF || 'report/index.html'
+  });
+  fs.writeFileSync(dashboardPath, html, 'utf8');
+  console.log('Dashboard successfully created at ' + dashboardPath);
 } catch (error) {
   console.error('Failed to generate markdown summary:', error);
   process.exit(1);
