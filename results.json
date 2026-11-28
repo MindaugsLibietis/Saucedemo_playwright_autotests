@@ -18,31 +18,27 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
-        "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
-        "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
-        "prTitle": "Add Claude Code GitHub Workflow",
-        "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
+        "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/03505b7c8ad37c6748788396bff9ab59eda5c015",
+        "commitHash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144612804"
       },
       "gitCommit": {
-        "shortHash": "9411199",
-        "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
-        "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-        "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
+        "shortHash": "03505b7",
+        "hash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+        "subject": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910",
+        "body": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910\n\nAdd Claude Code GitHub Workflow",
         "author": {
           "name": "MindaugsLibietis",
           "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-          "time": 1795868724000
+          "time": 1795868745000
         },
         "committer": {
           "name": "GitHub",
           "email": "noreply@github.com",
-          "time": 1795868724000
+          "time": 1795868745000
         },
-        "branch": "HEAD"
+        "branch": "main"
       },
-      "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
       "actualWorkers": 1
     },
     "preserveOutput": "always",
@@ -53,31 +49,27 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
-            "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
-            "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
-            "prTitle": "Add Claude Code GitHub Workflow",
-            "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "commitHash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144612804"
           },
           "gitCommit": {
-            "shortHash": "9411199",
-            "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
-            "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
+            "shortHash": "03505b7",
+            "hash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "subject": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910",
+            "body": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910\n\nAdd Claude Code GitHub Workflow",
             "author": {
               "name": "MindaugsLibietis",
               "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-              "time": 1795868724000
+              "time": 1795868745000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1795868724000
+              "time": 1795868745000
             },
-            "branch": "HEAD"
+            "branch": "main"
           },
-          "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
           "actualWorkers": 1
         },
         "id": "chromium",
@@ -95,31 +87,27 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
-            "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
-            "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
-            "prTitle": "Add Claude Code GitHub Workflow",
-            "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "commitHash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144612804"
           },
           "gitCommit": {
-            "shortHash": "9411199",
-            "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
-            "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
+            "shortHash": "03505b7",
+            "hash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "subject": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910",
+            "body": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910\n\nAdd Claude Code GitHub Workflow",
             "author": {
               "name": "MindaugsLibietis",
               "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-              "time": 1795868724000
+              "time": 1795868745000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1795868724000
+              "time": 1795868745000
             },
-            "branch": "HEAD"
+            "branch": "main"
           },
-          "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
           "actualWorkers": 1
         },
         "id": "firefox",
@@ -137,31 +125,27 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
-            "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
-            "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
-            "prTitle": "Add Claude Code GitHub Workflow",
-            "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "commitHash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144612804"
           },
           "gitCommit": {
-            "shortHash": "9411199",
-            "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
-            "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
+            "shortHash": "03505b7",
+            "hash": "03505b7c8ad37c6748788396bff9ab59eda5c015",
+            "subject": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910",
+            "body": "Merge pull request #1 from MindaugsLibietis/add-claude-github-actions-1795868705910\n\nAdd Claude Code GitHub Workflow",
             "author": {
               "name": "MindaugsLibietis",
               "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-              "time": 1795868724000
+              "time": 1795868745000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1795868724000
+              "time": 1795868745000
             },
-            "branch": "HEAD"
+            "branch": "main"
           },
-          "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
           "actualWorkers": 1
         },
         "id": "webkit",
@@ -233,12 +217,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 435,
+                      "duration": 548,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:11.751Z",
+                      "startTime": "2026-11-28T12:26:39.332Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -273,12 +257,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 246,
+                      "duration": 392,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:12.389Z",
+                      "startTime": "2026-11-28T12:26:40.104Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -313,12 +297,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 310,
+                      "duration": 395,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:12.652Z",
+                      "startTime": "2026-11-28T12:26:40.510Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -353,7 +337,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5323,
+                      "duration": 5400,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/login.spec.ts:65:31",
@@ -377,7 +361,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:12.968Z",
+                      "startTime": "2026-11-28T12:26:40.916Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -401,12 +385,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5431,
+                      "duration": 5546,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-28T12:26:18.565Z",
+                      "startTime": "2026-11-28T12:26:46.633Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -446,12 +430,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 357,
+                      "duration": 416,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:24.105Z",
+                      "startTime": "2026-11-28T12:26:52.304Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -486,12 +470,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 330,
+                      "duration": 396,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:24.472Z",
+                      "startTime": "2026-11-28T12:26:52.728Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -526,12 +510,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2962,
+                      "duration": 1433,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:38.410Z",
+                      "startTime": "2026-11-28T12:27:11.329Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -566,12 +550,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 425,
+                      "duration": 672,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:42.102Z",
+                      "startTime": "2026-11-28T12:27:14.046Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -606,12 +590,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 480,
+                      "duration": 686,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:42.535Z",
+                      "startTime": "2026-11-28T12:27:14.731Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -646,12 +630,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5479,
+                      "duration": 5680,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:43.025Z",
+                      "startTime": "2026-11-28T12:27:15.431Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -686,12 +670,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 494,
+                      "duration": 632,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:48.511Z",
+                      "startTime": "2026-11-28T12:27:21.122Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -726,12 +710,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 475,
+                      "duration": 651,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:49.012Z",
+                      "startTime": "2026-11-28T12:27:21.761Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -766,12 +750,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1303,
+                      "duration": 5805,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:08.236Z",
+                      "startTime": "2026-11-28T12:27:48.195Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -806,12 +790,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 541,
+                      "duration": 829,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:10.005Z",
+                      "startTime": "2026-11-28T12:27:55.081Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -846,12 +830,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 626,
+                      "duration": 956,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:10.555Z",
+                      "startTime": "2026-11-28T12:27:55.927Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -886,12 +870,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5554,
+                      "duration": 5760,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:11.189Z",
+                      "startTime": "2026-11-28T12:27:56.907Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -926,12 +910,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 605,
+                      "duration": 808,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:16.751Z",
+                      "startTime": "2026-11-28T12:28:02.674Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -966,12 +950,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 653,
+                      "duration": 781,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:17.363Z",
+                      "startTime": "2026-11-28T12:28:03.493Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1023,7 +1007,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 430,
+                      "duration": 529,
                       "errors": [],
                       "stdout": [
                         {
@@ -1032,7 +1016,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:24.827Z",
+                      "startTime": "2026-11-28T12:26:53.139Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1067,7 +1051,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 383,
+                      "duration": 504,
                       "errors": [],
                       "stdout": [
                         {
@@ -1076,7 +1060,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:25.271Z",
+                      "startTime": "2026-11-28T12:26:53.680Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1111,7 +1095,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 425,
+                      "duration": 473,
                       "errors": [],
                       "stdout": [
                         {
@@ -1120,7 +1104,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:25.669Z",
+                      "startTime": "2026-11-28T12:26:54.191Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1155,7 +1139,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 413,
+                      "duration": 498,
                       "errors": [],
                       "stdout": [
                         {
@@ -1164,7 +1148,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:26.112Z",
+                      "startTime": "2026-11-28T12:26:54.672Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1199,7 +1183,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 447,
+                      "duration": 500,
                       "errors": [],
                       "stdout": [
                         {
@@ -1208,7 +1192,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:26.541Z",
+                      "startTime": "2026-11-28T12:26:55.178Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1243,7 +1227,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 408,
+                      "duration": 487,
                       "errors": [],
                       "stdout": [
                         {
@@ -1252,7 +1236,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:26.998Z",
+                      "startTime": "2026-11-28T12:26:55.688Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1287,7 +1271,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 613,
+                      "duration": 853,
                       "errors": [],
                       "stdout": [
                         {
@@ -1296,7 +1280,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:49.498Z",
+                      "startTime": "2026-11-28T12:27:22.424Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1331,7 +1315,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 542,
+                      "duration": 836,
                       "errors": [],
                       "stdout": [
                         {
@@ -1340,7 +1324,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:50.119Z",
+                      "startTime": "2026-11-28T12:27:23.290Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1375,7 +1359,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 540,
+                      "duration": 781,
                       "errors": [],
                       "stdout": [
                         {
@@ -1384,7 +1368,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:50.669Z",
+                      "startTime": "2026-11-28T12:27:24.136Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1419,7 +1403,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1440,
+                      "duration": 2093,
                       "errors": [],
                       "stdout": [
                         {
@@ -1428,7 +1412,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:51.217Z",
+                      "startTime": "2026-11-28T12:27:24.930Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1463,7 +1447,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 701,
+                      "duration": 1090,
                       "errors": [],
                       "stdout": [
                         {
@@ -1472,7 +1456,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:52.667Z",
+                      "startTime": "2026-11-28T12:27:27.039Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1507,7 +1491,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 554,
+                      "duration": 771,
                       "errors": [],
                       "stdout": [
                         {
@@ -1516,7 +1500,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:53.377Z",
+                      "startTime": "2026-11-28T12:27:28.138Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1551,7 +1535,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 948,
+                      "duration": 1151,
                       "errors": [],
                       "stdout": [
                         {
@@ -1560,7 +1544,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:18.032Z",
+                      "startTime": "2026-11-28T12:28:04.289Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1595,7 +1579,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 902,
+                      "duration": 1034,
                       "errors": [],
                       "stdout": [
                         {
@@ -1604,7 +1588,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:18.989Z",
+                      "startTime": "2026-11-28T12:28:05.454Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1639,7 +1623,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 818,
+                      "duration": 1019,
                       "errors": [],
                       "stdout": [
                         {
@@ -1648,7 +1632,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:19.898Z",
+                      "startTime": "2026-11-28T12:28:06.499Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1683,7 +1667,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 810,
+                      "duration": 995,
                       "errors": [],
                       "stdout": [
                         {
@@ -1692,7 +1676,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:20.723Z",
+                      "startTime": "2026-11-28T12:28:07.529Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1727,7 +1711,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 885,
+                      "duration": 947,
                       "errors": [],
                       "stdout": [
                         {
@@ -1736,7 +1720,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:21.541Z",
+                      "startTime": "2026-11-28T12:28:08.542Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1771,7 +1755,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 785,
+                      "duration": 1020,
                       "errors": [],
                       "stdout": [
                         {
@@ -1780,7 +1764,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:22.435Z",
+                      "startTime": "2026-11-28T12:28:09.507Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1823,7 +1807,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 434,
+                      "duration": 479,
                       "errors": [],
                       "stdout": [
                         {
@@ -1832,7 +1816,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:27.414Z",
+                      "startTime": "2026-11-28T12:26:56.194Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1867,7 +1851,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 453,
+                      "duration": 494,
                       "errors": [],
                       "stdout": [
                         {
@@ -1876,7 +1860,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:27.855Z",
+                      "startTime": "2026-11-28T12:26:56.684Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1911,7 +1895,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 523,
+                      "duration": 593,
                       "errors": [],
                       "stdout": [
                         {
@@ -1920,7 +1904,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:28.316Z",
+                      "startTime": "2026-11-28T12:26:57.188Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1955,7 +1939,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 450,
+                      "duration": 595,
                       "errors": [],
                       "stdout": [
                         {
@@ -1964,7 +1948,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:28.847Z",
+                      "startTime": "2026-11-28T12:26:57.792Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1999,7 +1983,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 522,
+                      "duration": 814,
                       "errors": [],
                       "stdout": [
                         {
@@ -2008,7 +1992,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:53.938Z",
+                      "startTime": "2026-11-28T12:27:28.917Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2043,7 +2027,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 606,
+                      "duration": 907,
                       "errors": [],
                       "stdout": [
                         {
@@ -2052,7 +2036,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:54.467Z",
+                      "startTime": "2026-11-28T12:27:29.741Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2087,7 +2071,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 664,
+                      "duration": 845,
                       "errors": [],
                       "stdout": [
                         {
@@ -2096,7 +2080,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:55.079Z",
+                      "startTime": "2026-11-28T12:27:30.659Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2131,7 +2115,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 643,
+                      "duration": 800,
                       "errors": [],
                       "stdout": [
                         {
@@ -2140,7 +2124,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:55.750Z",
+                      "startTime": "2026-11-28T12:27:31.511Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2175,7 +2159,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 903,
+                      "duration": 1111,
                       "errors": [],
                       "stdout": [
                         {
@@ -2184,7 +2168,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:23.234Z",
+                      "startTime": "2026-11-28T12:28:10.537Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2219,7 +2203,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 934,
+                      "duration": 1168,
                       "errors": [],
                       "stdout": [
                         {
@@ -2228,7 +2212,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:24.144Z",
+                      "startTime": "2026-11-28T12:28:11.661Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2263,7 +2247,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1056,
+                      "duration": 1224,
                       "errors": [],
                       "stdout": [
                         {
@@ -2272,7 +2256,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:25.085Z",
+                      "startTime": "2026-11-28T12:28:12.838Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2307,7 +2291,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 790,
+                      "duration": 1017,
                       "errors": [],
                       "stdout": [
                         {
@@ -2316,7 +2300,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:26.148Z",
+                      "startTime": "2026-11-28T12:28:14.069Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2359,7 +2343,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 572,
+                      "duration": 854,
                       "errors": [],
                       "stdout": [
                         {
@@ -2368,7 +2352,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:29.303Z",
+                      "startTime": "2026-11-28T12:26:58.395Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2403,7 +2387,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 430,
+                      "duration": 964,
                       "errors": [],
                       "stdout": [
                         {
@@ -2412,7 +2396,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:29.882Z",
+                      "startTime": "2026-11-28T12:26:59.260Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2447,7 +2431,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 524,
+                      "duration": 784,
                       "errors": [],
                       "stdout": [
                         {
@@ -2456,7 +2440,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:30.318Z",
+                      "startTime": "2026-11-28T12:27:00.231Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2491,7 +2475,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 528,
+                      "duration": 575,
                       "errors": [],
                       "stdout": [
                         {
@@ -2500,7 +2484,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:30.849Z",
+                      "startTime": "2026-11-28T12:27:01.024Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2535,7 +2519,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 720,
+                      "duration": 580,
                       "errors": [],
                       "stdout": [
                         {
@@ -2544,7 +2528,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:31.386Z",
+                      "startTime": "2026-11-28T12:27:01.606Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2579,7 +2563,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 580,
+                      "duration": 518,
                       "errors": [],
                       "stdout": [
                         {
@@ -2588,7 +2572,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:32.112Z",
+                      "startTime": "2026-11-28T12:27:02.193Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2623,7 +2607,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 676,
+                      "duration": 661,
                       "errors": [],
                       "stdout": [
                         {
@@ -2632,7 +2616,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:32.699Z",
+                      "startTime": "2026-11-28T12:27:02.719Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2667,7 +2651,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 746,
+                      "duration": 937,
                       "errors": [],
                       "stdout": [
                         {
@@ -2676,7 +2660,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:56.402Z",
+                      "startTime": "2026-11-28T12:27:32.320Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2711,7 +2695,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 577,
+                      "duration": 794,
                       "errors": [],
                       "stdout": [
                         {
@@ -2720,7 +2704,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:57.154Z",
+                      "startTime": "2026-11-28T12:27:33.268Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2755,7 +2739,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 691,
+                      "duration": 998,
                       "errors": [],
                       "stdout": [
                         {
@@ -2764,7 +2748,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:57.738Z",
+                      "startTime": "2026-11-28T12:27:34.070Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2799,7 +2783,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2663,
+                      "duration": 3829,
                       "errors": [],
                       "stdout": [
                         {
@@ -2808,7 +2792,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:58.436Z",
+                      "startTime": "2026-11-28T12:27:35.078Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2843,7 +2827,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1174,
+                      "duration": 1131,
                       "errors": [],
                       "stdout": [
                         {
@@ -2852,7 +2836,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:01.105Z",
+                      "startTime": "2026-11-28T12:27:38.918Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2887,7 +2871,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 653,
+                      "duration": 908,
                       "errors": [],
                       "stdout": [
                         {
@@ -2896,7 +2880,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:02.286Z",
+                      "startTime": "2026-11-28T12:27:40.058Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2931,7 +2915,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 811,
+                      "duration": 1072,
                       "errors": [],
                       "stdout": [
                         {
@@ -2940,7 +2924,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:02.946Z",
+                      "startTime": "2026-11-28T12:27:40.977Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2975,7 +2959,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 869,
+                      "duration": 1110,
                       "errors": [],
                       "stdout": [
                         {
@@ -2984,7 +2968,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:26.947Z",
+                      "startTime": "2026-11-28T12:28:15.094Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3019,7 +3003,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 752,
+                      "duration": 893,
                       "errors": [],
                       "stdout": [
                         {
@@ -3028,7 +3012,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:27.825Z",
+                      "startTime": "2026-11-28T12:28:16.212Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3063,7 +3047,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 847,
+                      "duration": 1153,
                       "errors": [],
                       "stdout": [
                         {
@@ -3072,7 +3056,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:28.584Z",
+                      "startTime": "2026-11-28T12:28:17.114Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3107,7 +3091,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 835,
+                      "duration": 1067,
                       "errors": [],
                       "stdout": [
                         {
@@ -3116,7 +3100,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:29.442Z",
+                      "startTime": "2026-11-28T12:28:18.278Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3151,7 +3135,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 836,
+                      "duration": 1051,
                       "errors": [],
                       "stdout": [
                         {
@@ -3160,7 +3144,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:30.282Z",
+                      "startTime": "2026-11-28T12:28:19.357Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3195,7 +3179,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 817,
+                      "duration": 1014,
                       "errors": [],
                       "stdout": [
                         {
@@ -3204,7 +3188,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:31.125Z",
+                      "startTime": "2026-11-28T12:28:20.415Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3239,7 +3223,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1041,
+                      "duration": 1338,
                       "errors": [],
                       "stdout": [
                         {
@@ -3248,7 +3232,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:31.951Z",
+                      "startTime": "2026-11-28T12:28:21.438Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3291,7 +3275,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 543,
+                      "duration": 610,
                       "errors": [],
                       "stdout": [
                         {
@@ -3300,7 +3284,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:33.381Z",
+                      "startTime": "2026-11-28T12:27:03.386Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3335,7 +3319,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 374,
+                      "duration": 411,
                       "errors": [],
                       "stdout": [
                         {
@@ -3344,7 +3328,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:33.931Z",
+                      "startTime": "2026-11-28T12:27:04.002Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3379,7 +3363,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 831,
+                      "duration": 1124,
                       "errors": [],
                       "stdout": [
                         {
@@ -3388,7 +3372,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:03.765Z",
+                      "startTime": "2026-11-28T12:27:42.059Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3423,7 +3407,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 549,
+                      "duration": 732,
                       "errors": [],
                       "stdout": [
                         {
@@ -3432,7 +3416,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:04.603Z",
+                      "startTime": "2026-11-28T12:27:43.192Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3467,7 +3451,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1095,
+                      "duration": 1338,
                       "errors": [],
                       "stdout": [
                         {
@@ -3476,7 +3460,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:33.004Z",
+                      "startTime": "2026-11-28T12:28:22.787Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3511,7 +3495,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 727,
+                      "duration": 942,
                       "errors": [],
                       "stdout": [
                         {
@@ -3520,7 +3504,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:34.108Z",
+                      "startTime": "2026-11-28T12:28:24.132Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3563,7 +3547,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 355,
+                      "duration": 479,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3591,7 +3575,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:34.312Z",
+                      "startTime": "2026-11-28T12:27:04.421Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3615,7 +3599,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 484,
+                      "duration": 562,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3643,7 +3627,7 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-28T12:26:34.951Z",
+                      "startTime": "2026-11-28T12:27:05.267Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3672,7 +3656,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 412,
+                      "duration": 1318,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3700,7 +3684,7 @@
                       ],
                       "stderr": [],
                       "retry": 2,
-                      "startTime": "2026-11-28T12:26:35.815Z",
+                      "startTime": "2026-11-28T12:27:06.267Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3745,7 +3729,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 593,
+                      "duration": 1511,
                       "errors": [],
                       "stdout": [
                         {
@@ -3754,7 +3738,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:36.621Z",
+                      "startTime": "2026-11-28T12:27:08.208Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3789,7 +3773,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 481,
+                      "duration": 681,
                       "errors": [],
                       "stdout": [
                         {
@@ -3798,7 +3782,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:05.160Z",
+                      "startTime": "2026-11-28T12:27:43.934Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3833,7 +3817,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 728,
+                      "duration": 1019,
                       "errors": [],
                       "stdout": [
                         {
@@ -3842,7 +3826,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:05.647Z",
+                      "startTime": "2026-11-28T12:27:44.622Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3877,7 +3861,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 880,
+                      "duration": 1030,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3905,7 +3889,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:34.854Z",
+                      "startTime": "2026-11-28T12:28:25.083Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3929,7 +3913,7 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1196,
+                      "duration": 1295,
                       "errors": [],
                       "stdout": [
                         {
@@ -3938,7 +3922,7 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-28T12:27:36.044Z",
+                      "startTime": "2026-11-28T12:28:26.486Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3978,7 +3962,7 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 921,
+                      "duration": 1173,
                       "errors": [],
                       "stdout": [
                         {
@@ -3987,7 +3971,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:37.402Z",
+                      "startTime": "2026-11-28T12:28:27.952Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4039,12 +4023,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 315,
+                      "duration": 446,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:37.292Z",
+                      "startTime": "2026-11-28T12:27:09.823Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4079,12 +4063,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 515,
+                      "duration": 727,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:26:37.616Z",
+                      "startTime": "2026-11-28T12:27:10.278Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4119,12 +4103,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 529,
+                      "duration": 734,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:06.383Z",
+                      "startTime": "2026-11-28T12:27:45.652Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4159,12 +4143,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 749,
+                      "duration": 1110,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:06.918Z",
+                      "startTime": "2026-11-28T12:27:46.396Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4199,12 +4183,12 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 665,
+                      "duration": 847,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:38.331Z",
+                      "startTime": "2026-11-28T12:28:29.137Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4239,12 +4223,12 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 821,
+                      "duration": 943,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T12:27:39.004Z",
+                      "startTime": "2026-11-28T12:28:29.994Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4270,8 +4254,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-28T12:26:11.111Z",
-    "duration": 88781.94399999999,
+    "startTime": "2026-11-28T12:26:38.926Z",
+    "duration": 112105.24900000001,
     "expected": 84,
     "skipped": 0,
     "unexpected": 1,

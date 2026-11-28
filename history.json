@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-11-28T12:27:40.192Z",
+  "timestamp": "2026-11-28T12:28:31.345Z",
   "total": 87,
   "passed": 84,
   "failed": 1,
   "flaky": 2,
   "skipped": 0,
-  "durationSec": "88.78"
+  "durationSec": "112.11"
 }

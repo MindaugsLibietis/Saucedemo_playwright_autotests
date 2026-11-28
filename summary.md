@@ -1,12 +1,12 @@
 ### 🎭 Playwright Test Run Summary
 
 * **Run Status:** ❌ FAILED
-* **Triggered by:** `MindaugsLibietis` on `1/merge`
+* **Triggered by:** `MindaugsLibietis` on `main`
 * 🔗 **[View Live HTML Report with Screenshots](https://MindaugsLibietis.github.io/Saucedemo_playwrite_autotests/)**
 
 | Total Tests | Passed ✅ | Failed ❌ | Flaky ⚠️ | Skipped ⏭️ | Duration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **87** | 84 | 1 | 2 | 0 | 88.78s |
+| **87** | 84 | 1 | 2 | 0 | 112.11s |
 
 #### 🍕 Test Results Breakdown
 ```mermaid
@@ -20,9 +20,9 @@ pie title Test Pass Rate
 | Metric | Previous | Current | Difference |
 | :--- | :---: | :---: | :---: |
 | **Total Tests** | 87 | 87 | 0 ➖ |
-| **Passed** ✅ | 83 | 84 | +1 🟢 |
+| **Passed** ✅ | 84 | 84 | 0 ➖ |
 | **Failed** ❌ | 1 | 1 | 0 ➖ |
-| **Duration** ⏱️ | 125.25s | 88.78s | -36.47s 🟢 |
+| **Duration** ⏱️ | 88.78s | 112.11s | +23.33s 🟡 |
 
 #### 🧪 Test Actions Matrix (Ordered by Test Actions)
 
