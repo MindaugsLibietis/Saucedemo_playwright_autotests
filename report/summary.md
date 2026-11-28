@@ -6,23 +6,23 @@
 
 | Total Tests | Passed ✅ | Failed ❌ | Flaky ⚠️ | Skipped ⏭️ | Duration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **87** | 83 | 1 | 3 | 0 | 122.47s |
+| **87** | 84 | 1 | 2 | 0 | 100.69s |
 
 #### 🍕 Test Results Breakdown
 ```mermaid
 pie title Test Pass Rate
-    "Passed ✅" : 83
+    "Passed ✅" : 84
     "Failed ❌" : 1
-    "Flaky ⚠️" : 3
+    "Flaky ⚠️" : 2
 ```
 
 #### 📊 Trend vs Previous Run
 | Metric | Previous | Current | Difference |
 | :--- | :---: | :---: | :---: |
 | **Total Tests** | 87 | 87 | 0 ➖ |
-| **Passed** ✅ | 84 | 83 | -1 🔴 |
+| **Passed** ✅ | 83 | 84 | +1 🟢 |
 | **Failed** ❌ | 1 | 1 | 0 ➖ |
-| **Duration** ⏱️ | 112.11s | 122.47s | +10.36s 🟡 |
+| **Duration** ⏱️ | 122.47s | 100.69s | -21.78s 🟢 |
 
 #### 🧪 Test Actions Matrix (Ordered by Test Actions)
 
@@ -53,7 +53,7 @@ pie title Test Pass Rate
 | **saucedemo.spec.ts › Feature 3: Checkout Process**<br/>Cancel checkout at Overview step | ✅ | ✅ | ✅ |
 | **saucedemo.spec.ts › Feature 4: Application Menu & State**<br/>Reset App State clears the cart | ✅ | ✅ | ✅ |
 | **saucedemo.spec.ts › Feature 4: Application Menu & State**<br/>Log out from side menu | ✅ | ✅ | ✅ |
-| **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Problem user image display issue | ❌ | ⚠️ | ⚠️ |
+| **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Problem user image display issue | ❌ | ✅ | ⚠️ |
 | **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Error user cannot finish checkout | ✅ | ✅ | ✅ |
 | **shopping.spec.ts › SauceDemo - Shopping & Checkout Flow Tests**<br/>should login as standard_user and add item to cart | ✅ | ✅ | ✅ |
 | **shopping.spec.ts › SauceDemo - Shopping & Checkout Flow Tests**<br/>should complete standard user checkout flow from inventory | ✅ | ✅ | ✅ |
@@ -100,19 +100,7 @@ Received:   0
 </details>
 
 <details>
-<summary><b>3. [firefox] saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
-
-```
-Error: expect(received).toBeGreaterThan(expected)
-
-Expected: > 0
-Received:   0
-```
-
-</details>
-
-<details>
-<summary><b>4. [webkit] saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
+<summary><b>3. [webkit] saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
 
 ```
 Error: expect(received).toBeGreaterThan(expected)
