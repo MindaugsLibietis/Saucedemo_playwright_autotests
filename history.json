@@ -1,9 +1,23 @@
-{
-  "timestamp": "2026-11-28T12:28:31.345Z",
-  "total": 87,
-  "passed": 84,
-  "failed": 1,
-  "flaky": 2,
-  "skipped": 0,
-  "durationSec": "112.11"
-}
+[
+  {
+    "timestamp": "2026-11-28T12:28:31.345Z",
+    "total": 87,
+    "passed": 84,
+    "failed": 1,
+    "flaky": 2,
+    "skipped": 0,
+    "durationSec": "112.11"
+  },
+  {
+    "timestamp": "2026-11-28T13:40:40.382Z",
+    "total": 87,
+    "passed": 83,
+    "failed": 1,
+    "flaky": 3,
+    "skipped": 0,
+    "durationSec": "122.47",
+    "branch": "main",
+    "sha": "34db5cb54e41c874ebd44e1e361c3cc3fef38f50",
+    "runUrl": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46150561012"
+  }
+]
