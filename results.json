@@ -18,27 +18,31 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-        "commitHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46070894010"
+        "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
+        "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
+        "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
+        "prTitle": "Add Claude Code GitHub Workflow",
+        "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
       },
       "gitCommit": {
-        "shortHash": "7905b2c",
-        "hash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-        "subject": "report browser representation and pie-charts",
-        "body": "report browser representation and pie-charts\n",
+        "shortHash": "9411199",
+        "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
+        "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+        "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
         "author": {
-          "name": "unknown",
-          "email": "dpikse@gmail.com",
-          "time": 1795815071000
+          "name": "MindaugsLibietis",
+          "email": "48270606+MindaugsLibietis@users.noreply.github.com",
+          "time": 1795868724000
         },
         "committer": {
-          "name": "unknown",
-          "email": "dpikse@gmail.com",
-          "time": 1795815071000
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "time": 1795868724000
         },
-        "branch": "main"
+        "branch": "HEAD"
       },
+      "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
       "actualWorkers": 1
     },
     "preserveOutput": "always",
@@ -49,27 +53,31 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "commitHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46070894010"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
+            "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
+            "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
+            "prTitle": "Add Claude Code GitHub Workflow",
+            "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
           },
           "gitCommit": {
-            "shortHash": "7905b2c",
-            "hash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "subject": "report browser representation and pie-charts",
-            "body": "report browser representation and pie-charts\n",
+            "shortHash": "9411199",
+            "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
+            "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+            "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
             "author": {
-              "name": "unknown",
-              "email": "dpikse@gmail.com",
-              "time": 1795815071000
+              "name": "MindaugsLibietis",
+              "email": "48270606+MindaugsLibietis@users.noreply.github.com",
+              "time": 1795868724000
             },
             "committer": {
-              "name": "unknown",
-              "email": "dpikse@gmail.com",
-              "time": 1795815071000
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1795868724000
             },
-            "branch": "main"
+            "branch": "HEAD"
           },
+          "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
           "actualWorkers": 1
         },
         "id": "chromium",
@@ -87,27 +95,31 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "commitHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46070894010"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
+            "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
+            "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
+            "prTitle": "Add Claude Code GitHub Workflow",
+            "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
           },
           "gitCommit": {
-            "shortHash": "7905b2c",
-            "hash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "subject": "report browser representation and pie-charts",
-            "body": "report browser representation and pie-charts\n",
+            "shortHash": "9411199",
+            "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
+            "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+            "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
             "author": {
-              "name": "unknown",
-              "email": "dpikse@gmail.com",
-              "time": 1795815071000
+              "name": "MindaugsLibietis",
+              "email": "48270606+MindaugsLibietis@users.noreply.github.com",
+              "time": 1795868724000
             },
             "committer": {
-              "name": "unknown",
-              "email": "dpikse@gmail.com",
-              "time": 1795815071000
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1795868724000
             },
-            "branch": "main"
+            "branch": "HEAD"
           },
+          "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
           "actualWorkers": 1
         },
         "id": "firefox",
@@ -125,27 +137,31 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "commitHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46070894010"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/941119977bc88734450bfb8e565eb779e180f0f7",
+            "commitHash": "941119977bc88734450bfb8e565eb779e180f0f7",
+            "prHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/pull/1",
+            "prTitle": "Add Claude Code GitHub Workflow",
+            "prBaseHash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46144579949"
           },
           "gitCommit": {
-            "shortHash": "7905b2c",
-            "hash": "7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
-            "subject": "report browser representation and pie-charts",
-            "body": "report browser representation and pie-charts\n",
+            "shortHash": "9411199",
+            "hash": "941119977bc88734450bfb8e565eb779e180f0f7",
+            "subject": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2",
+            "body": "Merge e0f2daf20f6d04314cd64c7346c4a0e4f1b7b57d into 7905b2c5ec6779694a59cbbecc6abb4c2a3709b2\n",
             "author": {
-              "name": "unknown",
-              "email": "dpikse@gmail.com",
-              "time": 1795815071000
+              "name": "MindaugsLibietis",
+              "email": "48270606+MindaugsLibietis@users.noreply.github.com",
+              "time": 1795868724000
             },
             "committer": {
-              "name": "unknown",
-              "email": "dpikse@gmail.com",
-              "time": 1795815071000
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1795868724000
             },
-            "branch": "main"
+            "branch": "HEAD"
           },
+          "gitDiff": "diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml\nnew file mode 100644\nindex 0000000..37e66f3\n--- /dev/null\n+++ b/.github/workflows/claude-code-review.yml\n@@ -0,0 +1,45 @@\n+name: Claude Code Review\n+\n+on:\n+  pull_request:\n+    types: [opened, synchronize, ready_for_review, reopened]\n+    # Optional: Only run on specific file changes\n+    # paths:\n+    #   - \"src/**/*.ts\"\n+    #   - \"src/**/*.tsx\"\n+    #   - \"src/**/*.js\"\n+    #   - \"src/**/*.jsx\"\n+\n+jobs:\n+  claude-review:\n+    # Optional: Filter by PR author\n+    # if: |\n+    #   github.event.pull_request.user.login == 'external-contributor' ||\n+    #   github.event.pull_request.user.login == 'new-developer' ||\n+    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'\n+\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code Review\n+        id: claude-review\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'\n+          plugins: 'code-review@claude-code-plugins'\n+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'\n+          claude_args: '--allowedTools \"mcp__github_inline_comment__create_inline_comment\"'\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+\ndiff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml\nnew file mode 100644\nindex 0000000..6b15fac\n--- /dev/null\n+++ b/.github/workflows/claude.yml\n@@ -0,0 +1,50 @@\n+name: Claude Code\n+\n+on:\n+  issue_comment:\n+    types: [created]\n+  pull_request_review_comment:\n+    types: [created]\n+  issues:\n+    types: [opened, assigned]\n+  pull_request_review:\n+    types: [submitted]\n+\n+jobs:\n+  claude:\n+    if: |\n+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      pull-requests: read\n+      issues: read\n+      id-token: write\n+      actions: read # Required for Claude to read CI results on PRs\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Run Claude Code\n+        id: claude\n+        uses: anthropics/claude-code-action@v1\n+        with:\n+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n+\n+          # This is an optional setting that allows Claude to read CI results on PRs\n+          additional_permissions: |\n+            actions: read\n+\n+          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.\n+          # prompt: 'Update the pull request description to include a summary of changes.'\n+\n+          # Optional: Add claude_args to customize behavior and configuration\n+          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n+          # or https://code.claude.com/docs/en/cli-reference for available options\n+          # claude_args: '--allowed-tools Bash(gh pr *)'\n+",
           "actualWorkers": 1
         },
         "id": "webkit",
@@ -217,12 +233,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 545,
+                      "duration": 435,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:32:45.971Z",
+                      "startTime": "2026-11-28T12:26:11.751Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -257,12 +273,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 368,
+                      "duration": 246,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:32:46.776Z",
+                      "startTime": "2026-11-28T12:26:12.389Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -297,12 +313,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 499,
+                      "duration": 310,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:32:47.159Z",
+                      "startTime": "2026-11-28T12:26:12.652Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -337,7 +353,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5467,
+                      "duration": 5323,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/login.spec.ts:65:31",
@@ -361,7 +377,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:32:47.685Z",
+                      "startTime": "2026-11-28T12:26:12.968Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -385,12 +401,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5705,
+                      "duration": 5431,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-27T21:32:53.629Z",
+                      "startTime": "2026-11-28T12:26:18.565Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -430,12 +446,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 510,
+                      "duration": 357,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:32:59.523Z",
+                      "startTime": "2026-11-28T12:26:24.105Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -470,12 +486,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 473,
+                      "duration": 330,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:00.053Z",
+                      "startTime": "2026-11-28T12:26:24.472Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -510,12 +526,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1808,
+                      "duration": 2962,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:19.492Z",
+                      "startTime": "2026-11-28T12:26:38.410Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -550,12 +566,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 695,
+                      "duration": 425,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:22.412Z",
+                      "startTime": "2026-11-28T12:26:42.102Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -590,12 +606,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 717,
+                      "duration": 480,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:23.122Z",
+                      "startTime": "2026-11-28T12:26:42.535Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -630,12 +646,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5743,
+                      "duration": 5479,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:23.855Z",
+                      "startTime": "2026-11-28T12:26:43.025Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -670,12 +686,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 771,
+                      "duration": 494,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:29.612Z",
+                      "startTime": "2026-11-28T12:26:48.511Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -710,12 +726,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 758,
+                      "duration": 475,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:30.393Z",
+                      "startTime": "2026-11-28T12:26:49.012Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -747,15 +763,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3075,
+                      "duration": 1303,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:02.484Z",
+                      "startTime": "2026-11-28T12:27:08.236Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -787,15 +803,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 843,
+                      "duration": 541,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:06.183Z",
+                      "startTime": "2026-11-28T12:27:10.005Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -827,15 +843,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1008,
+                      "duration": 626,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:07.043Z",
+                      "startTime": "2026-11-28T12:27:10.555Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -867,15 +883,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6037,
+                      "duration": 5554,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:08.066Z",
+                      "startTime": "2026-11-28T12:27:11.189Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -907,15 +923,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1013,
+                      "duration": 605,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:14.116Z",
+                      "startTime": "2026-11-28T12:27:16.751Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -947,15 +963,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1028,
+                      "duration": 653,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:15.141Z",
+                      "startTime": "2026-11-28T12:27:17.363Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1007,7 +1023,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 652,
+                      "duration": 430,
                       "errors": [],
                       "stdout": [
                         {
@@ -1016,7 +1032,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:00.551Z",
+                      "startTime": "2026-11-28T12:26:24.827Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1051,7 +1067,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 579,
+                      "duration": 383,
                       "errors": [],
                       "stdout": [
                         {
@@ -1060,7 +1076,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:01.236Z",
+                      "startTime": "2026-11-28T12:26:25.271Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1095,7 +1111,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 579,
+                      "duration": 425,
                       "errors": [],
                       "stdout": [
                         {
@@ -1104,7 +1120,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:01.829Z",
+                      "startTime": "2026-11-28T12:26:25.669Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1139,7 +1155,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 570,
+                      "duration": 413,
                       "errors": [],
                       "stdout": [
                         {
@@ -1148,7 +1164,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:02.420Z",
+                      "startTime": "2026-11-28T12:26:26.112Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1183,7 +1199,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 571,
+                      "duration": 447,
                       "errors": [],
                       "stdout": [
                         {
@@ -1192,7 +1208,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:03.003Z",
+                      "startTime": "2026-11-28T12:26:26.541Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1227,7 +1243,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 621,
+                      "duration": 408,
                       "errors": [],
                       "stdout": [
                         {
@@ -1236,7 +1252,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:03.590Z",
+                      "startTime": "2026-11-28T12:26:26.998Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1271,7 +1287,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 894,
+                      "duration": 613,
                       "errors": [],
                       "stdout": [
                         {
@@ -1280,7 +1296,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:31.171Z",
+                      "startTime": "2026-11-28T12:26:49.498Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1315,7 +1331,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 842,
+                      "duration": 542,
                       "errors": [],
                       "stdout": [
                         {
@@ -1324,7 +1340,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:32.081Z",
+                      "startTime": "2026-11-28T12:26:50.119Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1359,7 +1375,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 849,
+                      "duration": 540,
                       "errors": [],
                       "stdout": [
                         {
@@ -1368,7 +1384,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:32.937Z",
+                      "startTime": "2026-11-28T12:26:50.669Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1403,7 +1419,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2051,
+                      "duration": 1440,
                       "errors": [],
                       "stdout": [
                         {
@@ -1412,7 +1428,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:33.803Z",
+                      "startTime": "2026-11-28T12:26:51.217Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1447,7 +1463,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1113,
+                      "duration": 701,
                       "errors": [],
                       "stdout": [
                         {
@@ -1456,7 +1472,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:35.869Z",
+                      "startTime": "2026-11-28T12:26:52.667Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1491,7 +1507,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 835,
+                      "duration": 554,
                       "errors": [],
                       "stdout": [
                         {
@@ -1500,7 +1516,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:36.996Z",
+                      "startTime": "2026-11-28T12:26:53.377Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1532,10 +1548,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1475,
+                      "duration": 948,
                       "errors": [],
                       "stdout": [
                         {
@@ -1544,7 +1560,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:16.191Z",
+                      "startTime": "2026-11-28T12:27:18.032Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1576,10 +1592,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1412,
+                      "duration": 902,
                       "errors": [],
                       "stdout": [
                         {
@@ -1588,7 +1604,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:17.684Z",
+                      "startTime": "2026-11-28T12:27:18.989Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1620,10 +1636,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1341,
+                      "duration": 818,
                       "errors": [],
                       "stdout": [
                         {
@@ -1632,7 +1648,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:19.109Z",
+                      "startTime": "2026-11-28T12:27:19.898Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1664,10 +1680,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1375,
+                      "duration": 810,
                       "errors": [],
                       "stdout": [
                         {
@@ -1676,7 +1692,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:20.471Z",
+                      "startTime": "2026-11-28T12:27:20.723Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1708,10 +1724,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1362,
+                      "duration": 885,
                       "errors": [],
                       "stdout": [
                         {
@@ -1720,7 +1736,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:21.863Z",
+                      "startTime": "2026-11-28T12:27:21.541Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1752,10 +1768,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1274,
+                      "duration": 785,
                       "errors": [],
                       "stdout": [
                         {
@@ -1764,7 +1780,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:23.240Z",
+                      "startTime": "2026-11-28T12:27:22.435Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1807,7 +1823,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 602,
+                      "duration": 434,
                       "errors": [],
                       "stdout": [
                         {
@@ -1816,7 +1832,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:04.224Z",
+                      "startTime": "2026-11-28T12:26:27.414Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1851,7 +1867,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 618,
+                      "duration": 453,
                       "errors": [],
                       "stdout": [
                         {
@@ -1860,7 +1876,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:04.839Z",
+                      "startTime": "2026-11-28T12:26:27.855Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1895,7 +1911,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 678,
+                      "duration": 523,
                       "errors": [],
                       "stdout": [
                         {
@@ -1904,7 +1920,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:05.473Z",
+                      "startTime": "2026-11-28T12:26:28.316Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1939,7 +1955,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 602,
+                      "duration": 450,
                       "errors": [],
                       "stdout": [
                         {
@@ -1948,7 +1964,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:06.163Z",
+                      "startTime": "2026-11-28T12:26:28.847Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1983,7 +1999,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 832,
+                      "duration": 522,
                       "errors": [],
                       "stdout": [
                         {
@@ -1992,7 +2008,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:37.842Z",
+                      "startTime": "2026-11-28T12:26:53.938Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2027,7 +2043,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 936,
+                      "duration": 606,
                       "errors": [],
                       "stdout": [
                         {
@@ -2036,7 +2052,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:38.687Z",
+                      "startTime": "2026-11-28T12:26:54.467Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2071,7 +2087,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 961,
+                      "duration": 664,
                       "errors": [],
                       "stdout": [
                         {
@@ -2080,7 +2096,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:39.640Z",
+                      "startTime": "2026-11-28T12:26:55.079Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2115,7 +2131,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 962,
+                      "duration": 643,
                       "errors": [],
                       "stdout": [
                         {
@@ -2124,7 +2140,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:40.614Z",
+                      "startTime": "2026-11-28T12:26:55.750Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2156,10 +2172,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1469,
+                      "duration": 903,
                       "errors": [],
                       "stdout": [
                         {
@@ -2168,7 +2184,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:24.534Z",
+                      "startTime": "2026-11-28T12:27:23.234Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2200,10 +2216,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1521,
+                      "duration": 934,
                       "errors": [],
                       "stdout": [
                         {
@@ -2212,7 +2228,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:26.021Z",
+                      "startTime": "2026-11-28T12:27:24.144Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2244,10 +2260,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1600,
+                      "duration": 1056,
                       "errors": [],
                       "stdout": [
                         {
@@ -2256,7 +2272,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:27.557Z",
+                      "startTime": "2026-11-28T12:27:25.085Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2288,10 +2304,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1289,
+                      "duration": 790,
                       "errors": [],
                       "stdout": [
                         {
@@ -2300,7 +2316,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:29.170Z",
+                      "startTime": "2026-11-28T12:27:26.148Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2343,7 +2359,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 788,
+                      "duration": 572,
                       "errors": [],
                       "stdout": [
                         {
@@ -2352,7 +2368,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:06.778Z",
+                      "startTime": "2026-11-28T12:26:29.303Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2387,7 +2403,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 531,
+                      "duration": 430,
                       "errors": [],
                       "stdout": [
                         {
@@ -2396,7 +2412,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:07.576Z",
+                      "startTime": "2026-11-28T12:26:29.882Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2431,7 +2447,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 700,
+                      "duration": 524,
                       "errors": [],
                       "stdout": [
                         {
@@ -2440,7 +2456,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:08.120Z",
+                      "startTime": "2026-11-28T12:26:30.318Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2475,7 +2491,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 690,
+                      "duration": 528,
                       "errors": [],
                       "stdout": [
                         {
@@ -2484,7 +2500,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:08.835Z",
+                      "startTime": "2026-11-28T12:26:30.849Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2519,7 +2535,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 655,
+                      "duration": 720,
                       "errors": [],
                       "stdout": [
                         {
@@ -2528,7 +2544,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:09.537Z",
+                      "startTime": "2026-11-28T12:26:31.386Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2563,7 +2579,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 639,
+                      "duration": 580,
                       "errors": [],
                       "stdout": [
                         {
@@ -2572,7 +2588,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:10.205Z",
+                      "startTime": "2026-11-28T12:26:32.112Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2607,7 +2623,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 818,
+                      "duration": 676,
                       "errors": [],
                       "stdout": [
                         {
@@ -2616,7 +2632,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:10.857Z",
+                      "startTime": "2026-11-28T12:26:32.699Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2651,7 +2667,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1117,
+                      "duration": 746,
                       "errors": [],
                       "stdout": [
                         {
@@ -2660,7 +2676,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:41.587Z",
+                      "startTime": "2026-11-28T12:26:56.402Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2695,7 +2711,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 848,
+                      "duration": 577,
                       "errors": [],
                       "stdout": [
                         {
@@ -2704,7 +2720,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:42.716Z",
+                      "startTime": "2026-11-28T12:26:57.154Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2739,7 +2755,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1042,
+                      "duration": 691,
                       "errors": [],
                       "stdout": [
                         {
@@ -2748,7 +2764,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:43.577Z",
+                      "startTime": "2026-11-28T12:26:57.738Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2783,7 +2799,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3729,
+                      "duration": 2663,
                       "errors": [],
                       "stdout": [
                         {
@@ -2792,7 +2808,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:44.631Z",
+                      "startTime": "2026-11-28T12:26:58.436Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2827,7 +2843,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1250,
+                      "duration": 1174,
                       "errors": [],
                       "stdout": [
                         {
@@ -2836,7 +2852,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:48.373Z",
+                      "startTime": "2026-11-28T12:27:01.105Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2871,7 +2887,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1049,
+                      "duration": 653,
                       "errors": [],
                       "stdout": [
                         {
@@ -2880,7 +2896,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:49.638Z",
+                      "startTime": "2026-11-28T12:27:02.286Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2915,7 +2931,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1235,
+                      "duration": 811,
                       "errors": [],
                       "stdout": [
                         {
@@ -2924,7 +2940,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:50.701Z",
+                      "startTime": "2026-11-28T12:27:02.946Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2956,10 +2972,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1325,
+                      "duration": 869,
                       "errors": [],
                       "stdout": [
                         {
@@ -2968,7 +2984,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:30.469Z",
+                      "startTime": "2026-11-28T12:27:26.947Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3000,10 +3016,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1186,
+                      "duration": 752,
                       "errors": [],
                       "stdout": [
                         {
@@ -3012,7 +3028,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:31.804Z",
+                      "startTime": "2026-11-28T12:27:27.825Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3044,10 +3060,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1318,
+                      "duration": 847,
                       "errors": [],
                       "stdout": [
                         {
@@ -3056,7 +3072,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:33.000Z",
+                      "startTime": "2026-11-28T12:27:28.584Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3088,10 +3104,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1329,
+                      "duration": 835,
                       "errors": [],
                       "stdout": [
                         {
@@ -3100,7 +3116,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:34.332Z",
+                      "startTime": "2026-11-28T12:27:29.442Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3132,10 +3148,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1341,
+                      "duration": 836,
                       "errors": [],
                       "stdout": [
                         {
@@ -3144,7 +3160,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:35.675Z",
+                      "startTime": "2026-11-28T12:27:30.282Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3176,10 +3192,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1292,
+                      "duration": 817,
                       "errors": [],
                       "stdout": [
                         {
@@ -3188,7 +3204,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:37.027Z",
+                      "startTime": "2026-11-28T12:27:31.125Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3220,10 +3236,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1716,
+                      "duration": 1041,
                       "errors": [],
                       "stdout": [
                         {
@@ -3232,7 +3248,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:38.331Z",
+                      "startTime": "2026-11-28T12:27:31.951Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3275,7 +3291,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 739,
+                      "duration": 543,
                       "errors": [],
                       "stdout": [
                         {
@@ -3284,7 +3300,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:11.686Z",
+                      "startTime": "2026-11-28T12:26:33.381Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3319,7 +3335,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 481,
+                      "duration": 374,
                       "errors": [],
                       "stdout": [
                         {
@@ -3328,7 +3344,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:12.437Z",
+                      "startTime": "2026-11-28T12:26:33.931Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3363,7 +3379,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1293,
+                      "duration": 831,
                       "errors": [],
                       "stdout": [
                         {
@@ -3372,7 +3388,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:51.949Z",
+                      "startTime": "2026-11-28T12:27:03.765Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3407,7 +3423,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 852,
+                      "duration": 549,
                       "errors": [],
                       "stdout": [
                         {
@@ -3416,7 +3432,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:53.257Z",
+                      "startTime": "2026-11-28T12:27:04.603Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3448,10 +3464,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1734,
+                      "duration": 1095,
                       "errors": [],
                       "stdout": [
                         {
@@ -3460,7 +3476,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:40.059Z",
+                      "startTime": "2026-11-28T12:27:33.004Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3492,10 +3508,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1107,
+                      "duration": 727,
                       "errors": [],
                       "stdout": [
                         {
@@ -3504,7 +3520,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:41.808Z",
+                      "startTime": "2026-11-28T12:27:34.108Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3547,7 +3563,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 558,
+                      "duration": 355,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3575,7 +3591,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:12.931Z",
+                      "startTime": "2026-11-28T12:26:34.312Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3599,7 +3615,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1107,
+                      "duration": 484,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3627,7 +3643,7 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-27T21:33:13.968Z",
+                      "startTime": "2026-11-28T12:26:34.951Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3656,7 +3672,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 637,
+                      "duration": 412,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3684,7 +3700,7 @@
                       ],
                       "stderr": [],
                       "retry": 2,
-                      "startTime": "2026-11-27T21:33:15.686Z",
+                      "startTime": "2026-11-28T12:26:35.815Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3729,7 +3745,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 819,
+                      "duration": 593,
                       "errors": [],
                       "stdout": [
                         {
@@ -3738,7 +3754,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:16.897Z",
+                      "startTime": "2026-11-28T12:26:36.621Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3772,60 +3788,8 @@
                     {
                       "workerIndex": 5,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 843,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
-                        "location": {
-                          "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
-                          "column": 24,
-                          "line": 349
-                        },
-                        "snippet": "\u001b[0m \u001b[90m 347 |\u001b[39m     \u001b[36mconst\u001b[39m imageCount \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m images\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m\n \u001b[90m 348 |\u001b[39m     \n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 349 |\u001b[39m     expect(imageCount)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 350 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m imageCount\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 351 |\u001b[39m       \u001b[36mconst\u001b[39m src \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m images\u001b[33m.\u001b[39mnth(i)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 352 |\u001b[39m       \u001b[90m// problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\u001b[39m\u001b[0m"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
-                            "column": 24,
-                            "line": 349
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24"
-                        }
-                      ],
-                      "stdout": [
-                        {
-                          "text": "[Screenshot captured] Saved last-step state to: screenshots/problem_user_image_display_issue_failed.png\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-27T21:33:54.124Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-firefox/test-failed-1.png"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-firefox/error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
-                        "column": 24,
-                        "line": 349
-                      }
-                    },
-                    {
-                      "workerIndex": 6,
-                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2154,
+                      "duration": 481,
                       "errors": [],
                       "stdout": [
                         {
@@ -3833,24 +3797,19 @@
                         }
                       ],
                       "stderr": [],
-                      "retry": 1,
-                      "startTime": "2026-11-27T21:33:55.868Z",
+                      "retry": 0,
+                      "startTime": "2026-11-28T12:27:05.160Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-firefox-retry1/test-finished-1.png"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-firefox-retry1/trace.zip"
+                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-firefox/test-finished-1.png"
                         }
                       ]
                     }
                   ],
-                  "status": "flaky"
+                  "status": "expected"
                 }
               ],
               "id": "c2625c6980b843532576-66898842f9751a0789c8",
@@ -3871,10 +3830,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1103,
+                      "duration": 728,
                       "errors": [],
                       "stdout": [
                         {
@@ -3883,7 +3842,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:58.518Z",
+                      "startTime": "2026-11-28T12:27:05.647Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3915,10 +3874,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1451,
+                      "duration": 880,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3946,7 +3905,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:42.929Z",
+                      "startTime": "2026-11-28T12:27:34.854Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3967,10 +3926,10 @@
                       }
                     },
                     {
-                      "workerIndex": 8,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1740,
+                      "duration": 1196,
                       "errors": [],
                       "stdout": [
                         {
@@ -3979,7 +3938,7 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-27T21:34:44.846Z",
+                      "startTime": "2026-11-28T12:27:36.044Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4016,10 +3975,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 8,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1464,
+                      "duration": 921,
                       "errors": [],
                       "stdout": [
                         {
@@ -4028,7 +3987,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:46.797Z",
+                      "startTime": "2026-11-28T12:27:37.402Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4080,12 +4039,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 469,
+                      "duration": 315,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:17.832Z",
+                      "startTime": "2026-11-28T12:26:37.292Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4120,12 +4079,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 710,
+                      "duration": 515,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:18.318Z",
+                      "startTime": "2026-11-28T12:26:37.616Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4157,15 +4116,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 832,
+                      "duration": 529,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:33:59.635Z",
+                      "startTime": "2026-11-28T12:27:06.383Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4197,15 +4156,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1182,
+                      "duration": 749,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:00.480Z",
+                      "startTime": "2026-11-28T12:27:06.918Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4237,15 +4196,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 8,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1071,
+                      "duration": 665,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:48.277Z",
+                      "startTime": "2026-11-28T12:27:38.331Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4277,15 +4236,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 8,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1180,
+                      "duration": 821,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T21:34:49.362Z",
+                      "startTime": "2026-11-28T12:27:39.004Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4311,11 +4270,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-27T21:32:45.368Z",
-    "duration": 125250.744,
-    "expected": 83,
+    "startTime": "2026-11-28T12:26:11.111Z",
+    "duration": 88781.94399999999,
+    "expected": 84,
     "skipped": 0,
     "unexpected": 1,
-    "flaky": 3
+    "flaky": 2
   }
 }
