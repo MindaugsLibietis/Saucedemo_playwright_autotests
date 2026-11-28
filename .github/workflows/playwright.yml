@@ -46,6 +46,15 @@ jobs:
     - name: Add Job Summary
       if: ${{ !cancelled() }}
       run: cat playwright-report/summary.md >> $GITHUB_STEP_SUMMARY
+    # Site layout: dashboard at the root, full Playwright report under /report/.
+    # history.json stays at the root so the next run can download it.
+    - name: Assemble Report Site
+      if: ${{ !cancelled() }}
+      run: |
+        mkdir -p site/report
+        cp -r playwright-report/. site/report/
+        mv site/report/dashboard.html site/index.html
+        mv site/report/history.json site/history.json
     - name: Post PR Comment
       uses: marocchino/sticky-pull-request-comment@v2
       if: always() && github.event_name == 'pull_request'
@@ -57,7 +66,7 @@ jobs:
       if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./playwright-report
+        publish_dir: ./site
     # Artifact names can't contain '/', so sanitize branch names like 'feature/foo'.
     - name: Compute Report Artifact Name
       id: artifact
@@ -69,6 +78,6 @@ jobs:
       if: ${{ !cancelled() }}
       with:
         name: ${{ steps.artifact.outputs.name }}
-        path: playwright-report/
+        path: site/
         retention-days: 30
         
