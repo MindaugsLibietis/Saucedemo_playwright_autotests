@@ -1,13 +1,17 @@
 name: Playwright Tests
 on:
   push:
-    branches: [ main, master ]
+    branches-ignore: [ gh-pages ]
   pull_request:
-    branches: [ main, master ]
   schedule:
     # Run every Monday at 5:17 AM UTC ->> 8:17 AM EEST
     - cron: '17 5 * * 1'
   workflow_dispatch:
+
+# A newer run for the same branch/PR (and event) cancels the older one still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -47,16 +51,24 @@ jobs:
       if: always() && github.event_name == 'pull_request'
       with:
         path: playwright-report/summary.md
+    # Only main publishes the public report, so feature branches can't overwrite it.
     - name: Deploy Report to GitHub Pages
       uses: peaceiris/actions-gh-pages@v4
-      if: ${{ !cancelled() }}
+      if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./playwright-report
+    # Artifact names can't contain '/', so sanitize branch names like 'feature/foo'.
+    - name: Compute Report Artifact Name
+      id: artifact
+      if: ${{ !cancelled() }}
+      env:
+        REF_LABEL: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}
+      run: echo "name=playwright-report-${REF_LABEL//[\/:*?\"<>|]/-}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
-        name: playwright-report
+        name: ${{ steps.artifact.outputs.name }}
         path: playwright-report/
         retention-days: 30
         
