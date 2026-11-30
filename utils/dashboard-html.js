@@ -108,6 +108,24 @@ function buildDashboardHtml({ run, history, tests, failures, reportHref }) {
   .fail pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; background: var(--bg);
               padding: 10px; border-radius: 8px; max-height: 320px; overflow: auto; }
   .empty { color: var(--text-2); padding: 12px 0; }
+  /* The matrix scrolls inside its card instead of widening the whole page. */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 600px) {
+    main { padding: 16px 10px 32px; }
+    h1 { font-size: 19px; }
+    .badge { margin-left: 4px; }
+    header .btn { width: 100%; text-align: center; }
+    .card { padding: 12px; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tile .value { font-size: 22px; }
+    .donut-wrap { justify-content: center; }
+    th, td { padding: 6px 4px; }
+    /* Icons only in the matrix; the status stays in the cell's title/aria-label. */
+    .cell { padding: 4px 6px; }
+    .cell .lbl { display: none; }
+    .tools input[type=search] { min-width: 0; width: 100%; }
+    .fail summary { font-size: 13px; overflow-wrap: anywhere; }
+  }
 </style>
 </head>
 <body>
@@ -133,7 +151,7 @@ function buildDashboardHtml({ run, history, tests, failures, reportHref }) {
     </div>
     <div class="card">
       <h2>Failed &amp; flaky tests – last <span id="histCount"></span> runs on main</h2>
-      <ul class="legend" style="display:flex;gap:16px;margin-bottom:8px"><li><span class="sw" style="background:var(--bad)"></span>Failed</li><li><span class="sw" style="background:var(--warn)"></span>Flaky</li><li class="muted">Hover a bar for full counts</li></ul>
+      <ul class="legend" style="display:flex;gap:16px;margin-bottom:8px"><li><span class="sw" style="background:var(--bad)"></span>Failed</li><li><span class="sw" style="background:var(--warn)"></span>Flaky</li><li class="muted" id="trendHint">Hover a bar for full counts</li></ul>
       <div class="chart" id="trend"><div class="tip" id="tip"></div></div>
       <details class="alt"><summary>Show as table</summary><div id="trendTable"></div></details>
     </div>
@@ -145,7 +163,7 @@ function buildDashboardHtml({ run, history, tests, failures, reportHref }) {
       <input type="search" id="q" placeholder="Search tests…" aria-label="Search tests">
       <label><input type="checkbox" id="onlyProblems"> Only failed / flaky</label>
     </div>
-    <table id="matrix"></table>
+    <div class="table-wrap"><table id="matrix"></table></div>
   </section>
 
   <section class="card" id="failCard">
@@ -246,53 +264,85 @@ $('tiles').innerHTML =
 (function trend() {
   const H = D.history;
   $('histCount').textContent = H.length;
-  const W = 640, Ht = 220, m = { t: 10, r: 8, b: 28, l: 34 };
-  const iw = W - m.l - m.r, ih = Ht - m.t - m.b;
   // Only problems are stacked: passed bars would dwarf a single failure.
   const PROBLEMS = ['failed', 'flaky'];
   const max = Math.max(4, ...H.map(h => (h.failed || 0) + (h.flaky || 0)));
-  const svg = el('svg', { viewBox: '0 0 ' + W + ' ' + Ht, role: 'img', 'aria-label': 'Failed and flaky tests for the last ' + H.length + ' runs' });
-  const y = v => m.t + ih - (v / max) * ih;
-  for (let i = 0; i <= 4; i++) {
-    const v = Math.round((max / 4) * i), yy = y(v);
-    svg.appendChild(el('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: i ? 'var(--grid)' : 'var(--axis)', 'stroke-width': 1 }));
-    const tx = el('text', { x: m.l - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--text-2)' }); tx.textContent = v; svg.appendChild(tx);
-  }
-  const slot = iw / Math.max(H.length, 1), bw = Math.min(28, slot * 0.7);
   const tip = $('tip'), box = $('trend');
-  H.forEach((h, i) => {
-    const x = m.l + slot * i + (slot - bw) / 2;
-    let acc = 0;
-    const g = el('g');
-    PROBLEMS.forEach(k => {
-      const n = h[k] || 0; if (!n) return;
-      const y1 = y(acc + n), y0 = y(acc);
-      g.appendChild(el('rect', { x, y: y1, width: bw, height: Math.max(y0 - y1 - 2, 1), rx: 3, fill: STATUS[k].color }));
-      acc += n;
-    });
-    const hit = el('rect', { x: m.l + slot * i, y: m.t, width: slot, height: ih, fill: 'transparent' });
-    hit.addEventListener('mousemove', ev => {
-      const rows = ORDER.map(k => '<div><span class="sw" style="background:' + STATUS[k].color + '"></span>' + STATUS[k].label + ': ' + (h[k] || 0) + '</div>').join('');
-      tip.innerHTML = '<b>' + esc(fmtDate(h.timestamp)) + (h.sha ? ' · ' + esc(h.sha.slice(0, 7)) : '') + '</b>' + rows +
-        '<div class="muted">Duration: ' + Number(h.durationSec).toFixed(1) + 's</div>';
-      tip.style.display = 'block';
-      const bb = box.getBoundingClientRect();
-      let left = ev.clientX - bb.left + 12;
-      if (left + tip.offsetWidth > bb.width) left = ev.clientX - bb.left - tip.offsetWidth - 12;
-      tip.style.left = left + 'px'; tip.style.top = (ev.clientY - bb.top - 20) + 'px';
-    });
-    hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
-    if (h.runUrl) hit.addEventListener('click', () => window.open(h.runUrl, '_blank'));
-    if (h.runUrl) hit.style.cursor = 'pointer';
-    g.appendChild(hit);
-    svg.appendChild(g);
-    if (i === 0 || i === H.length - 1 || H.length <= 8) {
-      const lx = el('text', { x: x + bw / 2, y: Ht - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--text-2)' });
-      lx.textContent = new Date(h.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-      svg.appendChild(lx);
+  // Touch screens have no hover: a tap shows the counts, a second tap on the same bar opens the run.
+  const touchOnly = window.matchMedia('(hover: none)').matches;
+  $('trendHint').textContent = touchOnly ? 'Tap a bar for full counts' : 'Hover a bar for full counts';
+  let active = -1;
+
+  function showTip(h, clientX, clientY) {
+    const rows = ORDER.map(k => '<div><span class="sw" style="background:' + STATUS[k].color + '"></span>' + STATUS[k].label + ': ' + (h[k] || 0) + '</div>').join('');
+    tip.innerHTML = '<b>' + esc(fmtDate(h.timestamp)) + (h.sha ? ' · ' + esc(h.sha.slice(0, 7)) : '') + '</b>' + rows +
+      '<div class="muted">Duration: ' + Number(h.durationSec).toFixed(1) + 's</div>' +
+      (touchOnly && h.runUrl ? '<div class="muted">Tap again to open the run</div>' : '');
+    tip.style.display = 'block';
+    const bb = box.getBoundingClientRect();
+    let left = clientX - bb.left + 12;
+    if (left + tip.offsetWidth > bb.width) left = clientX - bb.left - tip.offsetWidth - 12;
+    left = Math.max(0, Math.min(left, bb.width - tip.offsetWidth));
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(0, clientY - bb.top - 20) + 'px';
+  }
+  function hideTip() { tip.style.display = 'none'; active = -1; }
+
+  // Draw at the container's real pixel width so 11px labels stay 11px on a phone.
+  function draw() {
+    const old = box.querySelector('svg'); if (old) old.remove();
+    hideTip();
+    const W = Math.max(box.clientWidth, 240), Ht = W < 480 ? 180 : 220, m = { t: 10, r: 8, b: 28, l: 34 };
+    const iw = W - m.l - m.r, ih = Ht - m.t - m.b;
+    const svg = el('svg', { viewBox: '0 0 ' + W + ' ' + Ht, role: 'img', 'aria-label': 'Failed and flaky tests for the last ' + H.length + ' runs' });
+    const y = v => m.t + ih - (v / max) * ih;
+    for (let i = 0; i <= 4; i++) {
+      const v = Math.round((max / 4) * i), yy = y(v);
+      svg.appendChild(el('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: i ? 'var(--grid)' : 'var(--axis)', 'stroke-width': 1 }));
+      const tx = el('text', { x: m.l - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--text-2)' }); tx.textContent = v; svg.appendChild(tx);
     }
+    const slot = iw / Math.max(H.length, 1), bw = Math.min(28, slot * 0.7);
+    // Date labels are ~44px wide: label every bar only when they fit, else just the first and last.
+    const labelAll = H.length <= 8 && slot >= 44;
+    H.forEach((h, i) => {
+      const x = m.l + slot * i + (slot - bw) / 2;
+      let acc = 0;
+      const g = el('g');
+      PROBLEMS.forEach(k => {
+        const n = h[k] || 0; if (!n) return;
+        const y1 = y(acc + n), y0 = y(acc);
+        g.appendChild(el('rect', { x, y: y1, width: bw, height: Math.max(y0 - y1 - 2, 1), rx: 3, fill: STATUS[k].color }));
+        acc += n;
+      });
+      const hit = el('rect', { x: m.l + slot * i, y: m.t, width: slot, height: ih, fill: 'transparent' });
+      hit.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') showTip(h, ev.clientX, ev.clientY); });
+      hit.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') hideTip(); });
+      hit.addEventListener('click', ev => {
+        ev.stopPropagation();
+        if (touchOnly && active !== i) { active = i; showTip(h, ev.clientX, ev.clientY); return; }
+        if (h.runUrl) window.open(h.runUrl, '_blank');
+      });
+      if (h.runUrl) hit.style.cursor = 'pointer';
+      g.appendChild(hit);
+      svg.appendChild(g);
+      if (i === 0 || i === H.length - 1 || labelAll) {
+        const anchor = labelAll ? 'middle' : i === 0 ? 'start' : 'end';
+        const lx = el('text', { x: anchor === 'start' ? x : anchor === 'end' ? x + bw : x + bw / 2, y: Ht - 8,
+          'text-anchor': anchor, 'font-size': 11, fill: 'var(--text-2)' });
+        lx.textContent = new Date(h.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        svg.appendChild(lx);
+      }
+    });
+    box.prepend(svg);
+  }
+  draw();
+  let lastW = box.clientWidth, timer;
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (box.clientWidth !== lastW) { lastW = box.clientWidth; draw(); } }, 150);
   });
-  box.prepend(svg);
+  document.addEventListener('click', hideTip);
+
   $('trendTable').innerHTML = '<table><tr><th>Run</th><th class="c">Total</th><th class="c">Passed</th><th class="c">Flaky</th><th class="c">Failed</th><th class="c">Duration</th></tr>' +
     H.slice().reverse().map(h => '<tr><td>' + (h.runUrl ? '<a href="' + esc(h.runUrl) + '">' + esc(fmtDate(h.timestamp)) + '</a>' : esc(fmtDate(h.timestamp))) +
       '</td><td class="c">' + h.total + '</td><td class="c">' + h.passed + '</td><td class="c">' + (h.flaky || 0) + '</td><td class="c">' + h.failed + '</td><td class="c">' + Number(h.durationSec).toFixed(1) + 's</td></tr>').join('') + '</table>';
@@ -316,7 +366,8 @@ function renderMatrix() {
       const s = t.results[b];
       if (!s) return '<td class="c muted">–</td>';
       const href = D.reportHref + '#?q=' + encodeURIComponent('p:' + b + ' ' + t.title);
-      return '<td class="c"><a class="cell" href="' + href + '" title="' + BNAME[b] + ': ' + STATUS[s].label + '"><span class="ic ' + s + '">' + STATUS[s].icon + '</span>' + STATUS[s].label + '</a></td>';
+      const name = BNAME[b] + ': ' + STATUS[s].label;
+      return '<td class="c"><a class="cell" href="' + href + '" title="' + name + '" aria-label="' + name + '"><span class="ic ' + s + '" aria-hidden="true">' + STATUS[s].icon + '</span><span class="lbl">' + STATUS[s].label + '</span></a></td>';
     }).join('') + '</tr>';
   }
   if (!rows.length) html += '<tr><td colspan="' + (D.browsers.length + 1) + '" class="empty">No tests match.</td></tr>';
