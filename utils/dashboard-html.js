@@ -4,7 +4,7 @@
 const BROWSERS = ['chromium', 'firefox', 'webkit'];
 
 // Public Pages URL (trailing slash), used for absolute og:image / og:url link-preview tags.
-const SITE_URL = 'https://mindaugslibietis.github.io/Saucedemo_playwrite_autotests/';
+const SITE_URL = 'https://mindaugslibietis.github.io/Saucedemo_playwright_autotests/';
 const SITE_DESCRIPTION =
   'Live CI dashboard for a Playwright + TypeScript end-to-end test suite of SauceDemo: ' +
   'pass-rate history across Chromium, Firefox and WebKit, plus the full HTML report.';
