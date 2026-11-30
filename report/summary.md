@@ -2,11 +2,11 @@
 
 * **Run Status:** ❌ FAILED
 * **Triggered by:** `MindaugsLibietis` on `main`
-* 🔗 **[View Live HTML Report with Screenshots](https://MindaugsLibietis.github.io/Saucedemo_playwrite_autotests/)**
+* 🔗 **[View Live HTML Report with Screenshots](https://MindaugsLibietis.github.io/Saucedemo_playwright_autotests/)**
 
 | Total Tests | Passed ✅ | Failed ❌ | Flaky ⚠️ | Skipped ⏭️ | Duration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **87** | 84 | 1 | 2 | 0 | 100.69s |
+| **87** | 84 | 1 | 2 | 0 | 102.85s |
 
 #### 🍕 Test Results Breakdown
 ```mermaid
@@ -20,9 +20,9 @@ pie title Test Pass Rate
 | Metric | Previous | Current | Difference |
 | :--- | :---: | :---: | :---: |
 | **Total Tests** | 87 | 87 | 0 ➖ |
-| **Passed** ✅ | 83 | 84 | +1 🟢 |
+| **Passed** ✅ | 84 | 84 | 0 ➖ |
 | **Failed** ❌ | 1 | 1 | 0 ➖ |
-| **Duration** ⏱️ | 122.47s | 100.69s | -21.78s 🟢 |
+| **Duration** ⏱️ | 100.69s | 102.85s | +2.16s 🟡 |
 
 #### 🧪 Test Actions Matrix (Ordered by Test Actions)
 

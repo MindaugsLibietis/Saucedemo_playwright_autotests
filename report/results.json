@@ -2,11 +2,11 @@
   "config": {
     "argv": [
       "/opt/hostedtoolcache/node/26.13.1/x64/bin/node",
-      "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/node_modules/.bin/playwright",
+      "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/node_modules/.bin/playwright",
       "test"
     ],
-    "configFile": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/playwright.config.ts",
-    "rootDir": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests",
+    "configFile": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/playwright.config.ts",
+    "rootDir": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests",
     "failOnFlakyTests": false,
     "forbidOnly": true,
     "fullyParallel": true,
@@ -18,24 +18,24 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-        "commitHash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46154678866"
+        "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/ea56426a96babaebc801b248610d80747be73393",
+        "commitHash": "ea56426a96babaebc801b248610d80747be73393",
+        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46422459862"
       },
       "gitCommit": {
-        "shortHash": "e6f5a6b",
-        "hash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-        "subject": "Merge pull request #3 from MindaugsLibietis/add-issue-templates",
-        "body": "Merge pull request #3 from MindaugsLibietis/add-issue-templates\n\nAdd Bug and Story issue forms",
+        "shortHash": "ea56426",
+        "hash": "ea56426a96babaebc801b248610d80747be73393",
+        "subject": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image",
+        "body": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image\n\nAdd social preview image and Open Graph tags to Pages dashboard",
         "author": {
           "name": "MindaugsLibietis",
           "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-          "time": 1795875993000
+          "time": 1796043014000
         },
         "committer": {
           "name": "GitHub",
           "email": "noreply@github.com",
-          "time": 1795875993000
+          "time": 1796043014000
         },
         "branch": "main"
       },
@@ -44,29 +44,29 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results",
+        "outputDir": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results",
         "repeatEach": 1,
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "commitHash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46154678866"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/ea56426a96babaebc801b248610d80747be73393",
+            "commitHash": "ea56426a96babaebc801b248610d80747be73393",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46422459862"
           },
           "gitCommit": {
-            "shortHash": "e6f5a6b",
-            "hash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "subject": "Merge pull request #3 from MindaugsLibietis/add-issue-templates",
-            "body": "Merge pull request #3 from MindaugsLibietis/add-issue-templates\n\nAdd Bug and Story issue forms",
+            "shortHash": "ea56426",
+            "hash": "ea56426a96babaebc801b248610d80747be73393",
+            "subject": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image",
+            "body": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image\n\nAdd social preview image and Open Graph tags to Pages dashboard",
             "author": {
               "name": "MindaugsLibietis",
               "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-              "time": 1795875993000
+              "time": 1796043014000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1795875993000
+              "time": 1796043014000
             },
             "branch": "main"
           },
@@ -74,7 +74,7 @@
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests",
+        "testDir": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -82,29 +82,29 @@
         "timeout": 30000
       },
       {
-        "outputDir": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results",
+        "outputDir": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results",
         "repeatEach": 1,
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "commitHash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46154678866"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/ea56426a96babaebc801b248610d80747be73393",
+            "commitHash": "ea56426a96babaebc801b248610d80747be73393",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46422459862"
           },
           "gitCommit": {
-            "shortHash": "e6f5a6b",
-            "hash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "subject": "Merge pull request #3 from MindaugsLibietis/add-issue-templates",
-            "body": "Merge pull request #3 from MindaugsLibietis/add-issue-templates\n\nAdd Bug and Story issue forms",
+            "shortHash": "ea56426",
+            "hash": "ea56426a96babaebc801b248610d80747be73393",
+            "subject": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image",
+            "body": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image\n\nAdd social preview image and Open Graph tags to Pages dashboard",
             "author": {
               "name": "MindaugsLibietis",
               "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-              "time": 1795875993000
+              "time": 1796043014000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1795875993000
+              "time": 1796043014000
             },
             "branch": "main"
           },
@@ -112,7 +112,7 @@
         },
         "id": "firefox",
         "name": "firefox",
-        "testDir": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests",
+        "testDir": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -120,29 +120,29 @@
         "timeout": 30000
       },
       {
-        "outputDir": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results",
+        "outputDir": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results",
         "repeatEach": 1,
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/commit/e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "commitHash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwrite_autotests/actions/runs/46154678866"
+            "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/ea56426a96babaebc801b248610d80747be73393",
+            "commitHash": "ea56426a96babaebc801b248610d80747be73393",
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46422459862"
           },
           "gitCommit": {
-            "shortHash": "e6f5a6b",
-            "hash": "e6f5a6b6b82fc3216eb1356a6cf5184d9207c548",
-            "subject": "Merge pull request #3 from MindaugsLibietis/add-issue-templates",
-            "body": "Merge pull request #3 from MindaugsLibietis/add-issue-templates\n\nAdd Bug and Story issue forms",
+            "shortHash": "ea56426",
+            "hash": "ea56426a96babaebc801b248610d80747be73393",
+            "subject": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image",
+            "body": "Merge pull request #6 from MindaugsLibietis/feat/social-preview-image\n\nAdd social preview image and Open Graph tags to Pages dashboard",
             "author": {
               "name": "MindaugsLibietis",
               "email": "48270606+MindaugsLibietis@users.noreply.github.com",
-              "time": 1795875993000
+              "time": 1796043014000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1795875993000
+              "time": 1796043014000
             },
             "branch": "main"
           },
@@ -150,7 +150,7 @@
         },
         "id": "webkit",
         "name": "webkit",
-        "testDir": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests",
+        "testDir": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -217,18 +217,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 494,
+                      "duration": 503,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:30.753Z",
+                      "startTime": "2026-11-30T12:51:12.087Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-74220-ccessfully-as-standard-user-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-74220-ccessfully-as-standard-user-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -257,18 +257,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 326,
+                      "duration": 299,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:31.502Z",
+                      "startTime": "2026-11-30T12:51:12.797Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-4adaf--login-with-locked-out-user-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-4adaf--login-with-locked-out-user-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -297,18 +297,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 386,
+                      "duration": 358,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:31.846Z",
+                      "startTime": "2026-11-30T12:51:13.106Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-33b0a-uccessfully-as-problem-user-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-33b0a-uccessfully-as-problem-user-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -337,12 +337,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5394,
+                      "duration": 5389,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/login.spec.ts:65:31",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/login.spec.ts:65:31",
                         "location": {
-                          "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/login.spec.ts",
+                          "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/login.spec.ts",
                           "column": 31,
                           "line": 65
                         },
@@ -351,32 +351,32 @@
                       "errors": [
                         {
                           "location": {
-                            "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/login.spec.ts",
+                            "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/login.spec.ts",
                             "column": 31,
                             "line": 65
                           },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n\n\n  63 |\n  64 |     const headerTitle = page.locator('.title');\n> 65 |     await expect(headerTitle).toHaveText('Products');\n     |                               ^\n  66 |   });\n  67 |\n  68 |   test('should login successfully as error_user', async ({ page }) => {\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/login.spec.ts:65:31"
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n\n\n  63 |\n  64 |     const headerTitle = page.locator('.title');\n> 65 |     await expect(headerTitle).toHaveText('Products');\n     |                               ^\n  66 |   });\n  67 |\n  68 |   test('should login successfully as error_user', async ({ page }) => {\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/login.spec.ts:65:31"
                         }
                       ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:32.242Z",
+                      "startTime": "2026-11-30T12:51:13.476Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium/test-failed-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium/test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium/error-context.md"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium/error-context.md"
                         }
                       ],
                       "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/login.spec.ts",
+                        "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/login.spec.ts",
                         "column": 31,
                         "line": 65
                       }
@@ -385,23 +385,23 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5500,
+                      "duration": 5506,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-28T14:27:38.004Z",
+                      "startTime": "2026-11-30T12:51:19.226Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium-retry1/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium-retry1/test-finished-1.png"
                         },
                         {
                           "name": "trace",
                           "contentType": "application/zip",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium-retry1/trace.zip"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-chromium-retry1/trace.zip"
                         }
                       ]
                     }
@@ -430,18 +430,18 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 373,
+                      "duration": 374,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:43.635Z",
+                      "startTime": "2026-11-30T12:51:24.871Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-591d9--successfully-as-error-user-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-591d9--successfully-as-error-user-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -470,18 +470,18 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 377,
+                      "duration": 348,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:44.019Z",
+                      "startTime": "2026-11-30T12:51:25.254Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-cbbba-successfully-as-visual-user-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-cbbba-successfully-as-visual-user-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -510,18 +510,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2269,
+                      "duration": 1367,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:00.116Z",
+                      "startTime": "2026-11-30T12:51:42.089Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-74220-ccessfully-as-standard-user-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-74220-ccessfully-as-standard-user-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -550,18 +550,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 500,
+                      "duration": 497,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:03.277Z",
+                      "startTime": "2026-11-30T12:51:44.549Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-4adaf--login-with-locked-out-user-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-4adaf--login-with-locked-out-user-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -590,18 +590,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 569,
+                      "duration": 548,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:03.790Z",
+                      "startTime": "2026-11-30T12:51:45.059Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-33b0a-uccessfully-as-problem-user-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-33b0a-uccessfully-as-problem-user-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -630,18 +630,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5541,
+                      "duration": 5535,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:04.379Z",
+                      "startTime": "2026-11-30T12:51:45.619Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -670,18 +670,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 551,
+                      "duration": 543,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:09.930Z",
+                      "startTime": "2026-11-30T12:51:51.164Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-591d9--successfully-as-error-user-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-591d9--successfully-as-error-user-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -710,18 +710,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 568,
+                      "duration": 564,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:10.490Z",
+                      "startTime": "2026-11-30T12:51:51.717Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-cbbba-successfully-as-visual-user-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-cbbba-successfully-as-visual-user-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -750,18 +750,18 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2306,
+                      "duration": 4003,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:32.766Z",
+                      "startTime": "2026-11-30T12:52:14.033Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-74220-ccessfully-as-standard-user-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-74220-ccessfully-as-standard-user-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -790,18 +790,18 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 610,
+                      "duration": 600,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:35.695Z",
+                      "startTime": "2026-11-30T12:52:19.179Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-4adaf--login-with-locked-out-user-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-4adaf--login-with-locked-out-user-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -830,18 +830,18 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 804,
+                      "duration": 751,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:36.317Z",
+                      "startTime": "2026-11-30T12:52:19.789Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-33b0a-uccessfully-as-problem-user-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-33b0a-uccessfully-as-problem-user-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -870,18 +870,18 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5749,
+                      "duration": 5772,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:37.132Z",
+                      "startTime": "2026-11-30T12:52:20.551Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-305d6--as-performance-glitch-user-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -910,18 +910,18 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 768,
+                      "duration": 794,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:42.897Z",
+                      "startTime": "2026-11-30T12:52:26.332Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-591d9--successfully-as-error-user-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-591d9--successfully-as-error-user-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -950,18 +950,18 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 800,
+                      "duration": 743,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:43.683Z",
+                      "startTime": "2026-11-30T12:52:27.136Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/login-SauceDemo---Login-Te-cbbba-successfully-as-visual-user-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/login-SauceDemo---Login-Te-cbbba-successfully-as-visual-user-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1007,7 +1007,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 478,
+                      "duration": 466,
                       "errors": [],
                       "stdout": [
                         {
@@ -1016,13 +1016,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:44.414Z",
+                      "startTime": "2026-11-30T12:51:25.616Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-0bdf5--product-list-default-state-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-0bdf5--product-list-default-state-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1051,7 +1051,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 459,
+                      "duration": 491,
                       "errors": [],
                       "stdout": [
                         {
@@ -1060,13 +1060,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:44.903Z",
+                      "startTime": "2026-11-30T12:51:26.093Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-39928-ent-criteria---Name-A-to-Z--chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-39928-ent-criteria---Name-A-to-Z--chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1095,7 +1095,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 486,
+                      "duration": 455,
                       "errors": [],
                       "stdout": [
                         {
@@ -1104,13 +1104,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:45.371Z",
+                      "startTime": "2026-11-30T12:51:26.594Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-d7f6b-ent-criteria---Name-Z-to-A--chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-d7f6b-ent-criteria---Name-Z-to-A--chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1139,7 +1139,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 424,
+                      "duration": 442,
                       "errors": [],
                       "stdout": [
                         {
@@ -1148,13 +1148,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:45.867Z",
+                      "startTime": "2026-11-30T12:51:27.059Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-f47cf-iteria---Price-low-to-high--chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-f47cf-iteria---Price-low-to-high--chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1183,7 +1183,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 458,
+                      "duration": 473,
                       "errors": [],
                       "stdout": [
                         {
@@ -1192,13 +1192,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:46.300Z",
+                      "startTime": "2026-11-30T12:51:27.509Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-12d40-iteria---Price-high-to-low--chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-12d40-iteria---Price-high-to-low--chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1227,7 +1227,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 439,
+                      "duration": 448,
                       "errors": [],
                       "stdout": [
                         {
@@ -1236,13 +1236,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:46.769Z",
+                      "startTime": "2026-11-30T12:51:27.993Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-d0f3c-ate-to-Product-Details-Page-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-d0f3c-ate-to-Product-Details-Page-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1271,7 +1271,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 667,
+                      "duration": 745,
                       "errors": [],
                       "stdout": [
                         {
@@ -1280,13 +1280,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:11.071Z",
+                      "startTime": "2026-11-30T12:51:52.299Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-0bdf5--product-list-default-state-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-0bdf5--product-list-default-state-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -1315,7 +1315,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 635,
+                      "duration": 662,
                       "errors": [],
                       "stdout": [
                         {
@@ -1324,13 +1324,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:11.750Z",
+                      "startTime": "2026-11-30T12:51:53.056Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-39928-ent-criteria---Name-A-to-Z--firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-39928-ent-criteria---Name-A-to-Z--firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -1359,7 +1359,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 657,
+                      "duration": 619,
                       "errors": [],
                       "stdout": [
                         {
@@ -1368,13 +1368,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:12.396Z",
+                      "startTime": "2026-11-30T12:51:53.729Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-d7f6b-ent-criteria---Name-Z-to-A--firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-d7f6b-ent-criteria---Name-Z-to-A--firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -1403,7 +1403,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1733,
+                      "duration": 1631,
                       "errors": [],
                       "stdout": [
                         {
@@ -1412,13 +1412,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:13.064Z",
+                      "startTime": "2026-11-30T12:51:54.359Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-f47cf-iteria---Price-low-to-high--firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-f47cf-iteria---Price-low-to-high--firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -1447,7 +1447,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 837,
+                      "duration": 831,
                       "errors": [],
                       "stdout": [
                         {
@@ -1456,13 +1456,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:14.809Z",
+                      "startTime": "2026-11-30T12:51:56.001Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-12d40-iteria---Price-high-to-low--firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-12d40-iteria---Price-high-to-low--firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -1491,7 +1491,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 614,
+                      "duration": 638,
                       "errors": [],
                       "stdout": [
                         {
@@ -1500,13 +1500,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:15.657Z",
+                      "startTime": "2026-11-30T12:51:56.842Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-d0f3c-ate-to-Product-Details-Page-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-d0f3c-ate-to-Product-Details-Page-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -1535,7 +1535,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1196,
+                      "duration": 1181,
                       "errors": [],
                       "stdout": [
                         {
@@ -1544,13 +1544,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:44.504Z",
+                      "startTime": "2026-11-30T12:52:27.898Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-0bdf5--product-list-default-state-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-0bdf5--product-list-default-state-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1579,7 +1579,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1108,
+                      "duration": 1001,
                       "errors": [],
                       "stdout": [
                         {
@@ -1588,13 +1588,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:45.714Z",
+                      "startTime": "2026-11-30T12:52:29.093Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-39928-ent-criteria---Name-A-to-Z--webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-39928-ent-criteria---Name-A-to-Z--webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1623,7 +1623,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1032,
+                      "duration": 1091,
                       "errors": [],
                       "stdout": [
                         {
@@ -1632,13 +1632,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:46.833Z",
+                      "startTime": "2026-11-30T12:52:30.106Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-d7f6b-ent-criteria---Name-Z-to-A--webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-d7f6b-ent-criteria---Name-Z-to-A--webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1667,7 +1667,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1043,
+                      "duration": 1016,
                       "errors": [],
                       "stdout": [
                         {
@@ -1676,13 +1676,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:47.875Z",
+                      "startTime": "2026-11-30T12:52:31.208Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-f47cf-iteria---Price-low-to-high--webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-f47cf-iteria---Price-low-to-high--webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1711,7 +1711,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1110,
+                      "duration": 1083,
                       "errors": [],
                       "stdout": [
                         {
@@ -1720,13 +1720,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:48.931Z",
+                      "startTime": "2026-11-30T12:52:32.235Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-12d40-iteria---Price-high-to-low--webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-12d40-iteria---Price-high-to-low--webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1755,7 +1755,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 960,
+                      "duration": 998,
                       "errors": [],
                       "stdout": [
                         {
@@ -1764,13 +1764,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:50.051Z",
+                      "startTime": "2026-11-30T12:52:33.331Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-1-Invent-d0f3c-ate-to-Product-Details-Page-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-1-Invent-d0f3c-ate-to-Product-Details-Page-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1807,7 +1807,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 477,
+                      "duration": 478,
                       "errors": [],
                       "stdout": [
                         {
@@ -1816,13 +1816,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:47.219Z",
+                      "startTime": "2026-11-30T12:51:28.461Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-f350c-to-cart-from-Inventory-page-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-f350c-to-cart-from-Inventory-page-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1851,7 +1851,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 539,
+                      "duration": 501,
                       "errors": [],
                       "stdout": [
                         {
@@ -1860,13 +1860,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:47.706Z",
+                      "startTime": "2026-11-30T12:51:28.949Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-7359e-from-cart-on-Inventory-page-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-7359e-from-cart-on-Inventory-page-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1895,7 +1895,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 519,
+                      "duration": 569,
                       "errors": [],
                       "stdout": [
                         {
@@ -1904,13 +1904,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:48.254Z",
+                      "startTime": "2026-11-30T12:51:29.460Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-2475e-s-from-Product-Details-page-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-2475e-s-from-Product-Details-page-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1939,7 +1939,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 573,
+                      "duration": 496,
                       "errors": [],
                       "stdout": [
                         {
@@ -1948,13 +1948,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:48.783Z",
+                      "startTime": "2026-11-30T12:51:30.037Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-5542d-gement-Verify-cart-contents-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-5542d-gement-Verify-cart-contents-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -1983,7 +1983,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 632,
+                      "duration": 627,
                       "errors": [],
                       "stdout": [
                         {
@@ -1992,13 +1992,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:16.280Z",
+                      "startTime": "2026-11-30T12:51:57.495Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-f350c-to-cart-from-Inventory-page-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-f350c-to-cart-from-Inventory-page-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2027,7 +2027,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 706,
+                      "duration": 716,
                       "errors": [],
                       "stdout": [
                         {
@@ -2036,13 +2036,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:16.921Z",
+                      "startTime": "2026-11-30T12:51:58.139Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-7359e-from-cart-on-Inventory-page-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-7359e-from-cart-on-Inventory-page-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2071,7 +2071,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 782,
+                      "duration": 752,
                       "errors": [],
                       "stdout": [
                         {
@@ -2080,13 +2080,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:17.635Z",
+                      "startTime": "2026-11-30T12:51:58.866Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-2475e-s-from-Product-Details-page-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-2475e-s-from-Product-Details-page-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2115,7 +2115,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 712,
+                      "duration": 699,
                       "errors": [],
                       "stdout": [
                         {
@@ -2124,13 +2124,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:18.426Z",
+                      "startTime": "2026-11-30T12:51:59.627Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-5542d-gement-Verify-cart-contents-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-5542d-gement-Verify-cart-contents-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2159,7 +2159,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1103,
+                      "duration": 1158,
                       "errors": [],
                       "stdout": [
                         {
@@ -2168,13 +2168,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:51.028Z",
+                      "startTime": "2026-11-30T12:52:34.341Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-f350c-to-cart-from-Inventory-page-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-f350c-to-cart-from-Inventory-page-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -2203,7 +2203,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1096,
+                      "duration": 1204,
                       "errors": [],
                       "stdout": [
                         {
@@ -2212,13 +2212,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:52.146Z",
+                      "startTime": "2026-11-30T12:52:35.509Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-7359e-from-cart-on-Inventory-page-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-7359e-from-cart-on-Inventory-page-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -2247,7 +2247,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1232,
+                      "duration": 1255,
                       "errors": [],
                       "stdout": [
                         {
@@ -2256,13 +2256,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:53.254Z",
+                      "startTime": "2026-11-30T12:52:36.723Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-2475e-s-from-Product-Details-page-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-2475e-s-from-Product-Details-page-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -2291,7 +2291,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 952,
+                      "duration": 954,
                       "errors": [],
                       "stdout": [
                         {
@@ -2300,13 +2300,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:54.496Z",
+                      "startTime": "2026-11-30T12:52:37.993Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-2-Shoppi-5542d-gement-Verify-cart-contents-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-2-Shoppi-5542d-gement-Verify-cart-contents-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -2343,7 +2343,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 730,
+                      "duration": 651,
                       "errors": [],
                       "stdout": [
                         {
@@ -2352,13 +2352,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:49.365Z",
+                      "startTime": "2026-11-30T12:51:30.541Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-6f4c1-essful-checkout-Happy-Path--chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-6f4c1-essful-checkout-Happy-Path--chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -2387,7 +2387,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 451,
+                      "duration": 477,
                       "errors": [],
                       "stdout": [
                         {
@@ -2396,13 +2396,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:50.103Z",
+                      "startTime": "2026-11-30T12:51:31.201Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-b26c2-checkout-with-an-empty-cart-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-b26c2-checkout-with-an-empty-cart-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -2431,7 +2431,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 670,
+                      "duration": 540,
                       "errors": [],
                       "stdout": [
                         {
@@ -2440,13 +2440,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:50.562Z",
+                      "startTime": "2026-11-30T12:51:31.687Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-56040-rror-First-Name-is-required-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-56040-rror-First-Name-is-required-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -2475,7 +2475,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 705,
+                      "duration": 671,
                       "errors": [],
                       "stdout": [
                         {
@@ -2484,13 +2484,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:51.241Z",
+                      "startTime": "2026-11-30T12:51:32.236Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-52504-Error-Last-Name-is-required-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-52504-Error-Last-Name-is-required-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -2519,7 +2519,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 597,
+                      "duration": 528,
                       "errors": [],
                       "stdout": [
                         {
@@ -2528,13 +2528,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:51.956Z",
+                      "startTime": "2026-11-30T12:51:32.915Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-5c435-ror-Postal-Code-is-required-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-5c435-ror-Postal-Code-is-required-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -2563,7 +2563,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 587,
+                      "duration": 506,
                       "errors": [],
                       "stdout": [
                         {
@@ -2572,13 +2572,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:52.562Z",
+                      "startTime": "2026-11-30T12:51:33.452Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-f5174-heckout-at-Information-step-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-f5174-heckout-at-Information-step-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -2607,7 +2607,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 684,
+                      "duration": 682,
                       "errors": [],
                       "stdout": [
                         {
@@ -2616,13 +2616,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:53.158Z",
+                      "startTime": "2026-11-30T12:51:33.967Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-d8538-l-checkout-at-Overview-step-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-d8538-l-checkout-at-Overview-step-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -2651,7 +2651,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 895,
+                      "duration": 831,
                       "errors": [],
                       "stdout": [
                         {
@@ -2660,13 +2660,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:19.147Z",
+                      "startTime": "2026-11-30T12:52:00.335Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-6f4c1-essful-checkout-Happy-Path--firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-6f4c1-essful-checkout-Happy-Path--firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2695,7 +2695,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 651,
+                      "duration": 637,
                       "errors": [],
                       "stdout": [
                         {
@@ -2704,13 +2704,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:20.051Z",
+                      "startTime": "2026-11-30T12:52:01.174Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-b26c2-checkout-with-an-empty-cart-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-b26c2-checkout-with-an-empty-cart-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2739,7 +2739,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 761,
+                      "duration": 792,
                       "errors": [],
                       "stdout": [
                         {
@@ -2748,13 +2748,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:20.712Z",
+                      "startTime": "2026-11-30T12:52:01.818Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-56040-rror-First-Name-is-required-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-56040-rror-First-Name-is-required-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2783,7 +2783,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3077,
+                      "duration": 3089,
                       "errors": [],
                       "stdout": [
                         {
@@ -2792,13 +2792,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:21.480Z",
+                      "startTime": "2026-11-30T12:52:02.618Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-52504-Error-Last-Name-is-required-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-52504-Error-Last-Name-is-required-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2827,7 +2827,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1275,
+                      "duration": 1248,
                       "errors": [],
                       "stdout": [
                         {
@@ -2836,13 +2836,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:24.565Z",
+                      "startTime": "2026-11-30T12:52:05.714Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-5c435-ror-Postal-Code-is-required-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-5c435-ror-Postal-Code-is-required-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2871,7 +2871,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 746,
+                      "duration": 777,
                       "errors": [],
                       "stdout": [
                         {
@@ -2880,13 +2880,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:25.848Z",
+                      "startTime": "2026-11-30T12:52:06.970Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-f5174-heckout-at-Information-step-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-f5174-heckout-at-Information-step-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2915,7 +2915,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 924,
+                      "duration": 986,
                       "errors": [],
                       "stdout": [
                         {
@@ -2924,13 +2924,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:26.603Z",
+                      "startTime": "2026-11-30T12:52:07.758Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-d8538-l-checkout-at-Overview-step-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-d8538-l-checkout-at-Overview-step-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -2959,7 +2959,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1015,
+                      "duration": 1035,
                       "errors": [],
                       "stdout": [
                         {
@@ -2968,13 +2968,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:55.459Z",
+                      "startTime": "2026-11-30T12:52:38.955Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-6f4c1-essful-checkout-Happy-Path--webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-6f4c1-essful-checkout-Happy-Path--webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3003,7 +3003,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 873,
+                      "duration": 888,
                       "errors": [],
                       "stdout": [
                         {
@@ -3012,13 +3012,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:56.485Z",
+                      "startTime": "2026-11-30T12:52:39.999Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-b26c2-checkout-with-an-empty-cart-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-b26c2-checkout-with-an-empty-cart-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3047,7 +3047,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1021,
+                      "duration": 1040,
                       "errors": [],
                       "stdout": [
                         {
@@ -3056,13 +3056,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:57.367Z",
+                      "startTime": "2026-11-30T12:52:40.897Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-56040-rror-First-Name-is-required-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-56040-rror-First-Name-is-required-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3091,7 +3091,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1042,
+                      "duration": 984,
                       "errors": [],
                       "stdout": [
                         {
@@ -3100,13 +3100,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:58.399Z",
+                      "startTime": "2026-11-30T12:52:41.944Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-52504-Error-Last-Name-is-required-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-52504-Error-Last-Name-is-required-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3135,7 +3135,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1013,
+                      "duration": 1058,
                       "errors": [],
                       "stdout": [
                         {
@@ -3144,13 +3144,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:59.453Z",
+                      "startTime": "2026-11-30T12:52:42.937Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-5c435-ror-Postal-Code-is-required-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-5c435-ror-Postal-Code-is-required-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3179,7 +3179,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 934,
+                      "duration": 932,
                       "errors": [],
                       "stdout": [
                         {
@@ -3188,13 +3188,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:00.476Z",
+                      "startTime": "2026-11-30T12:52:44.005Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-f5174-heckout-at-Information-step-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-f5174-heckout-at-Information-step-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3223,7 +3223,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1315,
+                      "duration": 1332,
                       "errors": [],
                       "stdout": [
                         {
@@ -3232,13 +3232,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:01.418Z",
+                      "startTime": "2026-11-30T12:52:44.947Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-3-Checko-d8538-l-checkout-at-Overview-step-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-3-Checko-d8538-l-checkout-at-Overview-step-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3275,7 +3275,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 624,
+                      "duration": 627,
                       "errors": [],
                       "stdout": [
                         {
@@ -3284,13 +3284,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:53.851Z",
+                      "startTime": "2026-11-30T12:51:34.657Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-4-Applic-83418-t-App-State-clears-the-cart-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-4-Applic-83418-t-App-State-clears-the-cart-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -3319,7 +3319,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 381,
+                      "duration": 414,
                       "errors": [],
                       "stdout": [
                         {
@@ -3328,13 +3328,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:54.485Z",
+                      "startTime": "2026-11-30T12:51:35.293Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-4-Applic-4044a-tate-Log-out-from-side-menu-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-4-Applic-4044a-tate-Log-out-from-side-menu-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -3363,7 +3363,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 990,
+                      "duration": 944,
                       "errors": [],
                       "stdout": [
                         {
@@ -3372,13 +3372,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:27.536Z",
+                      "startTime": "2026-11-30T12:52:08.754Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-4-Applic-83418-t-App-State-clears-the-cart-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-4-Applic-83418-t-App-State-clears-the-cart-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -3407,7 +3407,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 595,
+                      "duration": 627,
                       "errors": [],
                       "stdout": [
                         {
@@ -3416,13 +3416,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:28.538Z",
+                      "startTime": "2026-11-30T12:52:09.706Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-4-Applic-4044a-tate-Log-out-from-side-menu-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-4-Applic-4044a-tate-Log-out-from-side-menu-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -3451,7 +3451,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1302,
+                      "duration": 1333,
                       "errors": [],
                       "stdout": [
                         {
@@ -3460,13 +3460,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:02.743Z",
+                      "startTime": "2026-11-30T12:52:46.290Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-4-Applic-83418-t-App-State-clears-the-cart-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-4-Applic-83418-t-App-State-clears-the-cart-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3495,7 +3495,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 832,
+                      "duration": 879,
                       "errors": [],
                       "stdout": [
                         {
@@ -3504,13 +3504,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:04.057Z",
+                      "startTime": "2026-11-30T12:52:47.637Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-4-Applic-4044a-tate-Log-out-from-side-menu-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-4-Applic-4044a-tate-Log-out-from-side-menu-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -3547,12 +3547,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 378,
+                      "duration": 370,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
                         "location": {
-                          "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                          "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                           "column": 24,
                           "line": 349
                         },
@@ -3561,11 +3561,11 @@
                       "errors": [
                         {
                           "location": {
-                            "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                            "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                             "column": 24,
                             "line": 349
                           },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24"
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24"
                         }
                       ],
                       "stdout": [
@@ -3575,22 +3575,22 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:54.875Z",
+                      "startTime": "2026-11-30T12:51:35.716Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium/test-failed-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium/test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium/error-context.md"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium/error-context.md"
                         }
                       ],
                       "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                        "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                         "column": 24,
                         "line": 349
                       }
@@ -3599,12 +3599,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 634,
+                      "duration": 605,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
                         "location": {
-                          "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                          "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                           "column": 24,
                           "line": 349
                         },
@@ -3613,11 +3613,11 @@
                       "errors": [
                         {
                           "location": {
-                            "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                            "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                             "column": 24,
                             "line": 349
                           },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24"
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24"
                         }
                       ],
                       "stdout": [
@@ -3627,27 +3627,27 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-28T14:27:55.619Z",
+                      "startTime": "2026-11-30T12:51:36.443Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/test-failed-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/error-context.md"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/error-context.md"
                         },
                         {
                           "name": "trace",
                           "contentType": "application/zip",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/trace.zip"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/trace.zip"
                         }
                       ],
                       "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                        "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                         "column": 24,
                         "line": 349
                       }
@@ -3656,12 +3656,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 566,
+                      "duration": 693,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
                         "location": {
-                          "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                          "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                           "column": 24,
                           "line": 349
                         },
@@ -3670,11 +3670,11 @@
                       "errors": [
                         {
                           "location": {
-                            "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                            "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                             "column": 24,
                             "line": 349
                           },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24"
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24"
                         }
                       ],
                       "stdout": [
@@ -3684,22 +3684,22 @@
                       ],
                       "stderr": [],
                       "retry": 2,
-                      "startTime": "2026-11-28T14:27:56.732Z",
+                      "startTime": "2026-11-30T12:51:37.518Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry2/test-failed-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry2/test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry2/error-context.md"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry2/error-context.md"
                         }
                       ],
                       "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                        "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                         "column": 24,
                         "line": 349
                       }
@@ -3729,7 +3729,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 848,
+                      "duration": 1760,
                       "errors": [],
                       "stdout": [
                         {
@@ -3738,13 +3738,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:57.757Z",
+                      "startTime": "2026-11-30T12:51:38.693Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-37f26-user-cannot-finish-checkout-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-37f26-user-cannot-finish-checkout-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -3773,7 +3773,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 610,
+                      "duration": 571,
                       "errors": [],
                       "stdout": [
                         {
@@ -3782,13 +3782,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:29.142Z",
+                      "startTime": "2026-11-30T12:52:10.343Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -3817,7 +3817,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 833,
+                      "duration": 867,
                       "errors": [],
                       "stdout": [
                         {
@@ -3826,13 +3826,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:29.760Z",
+                      "startTime": "2026-11-30T12:52:10.922Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-37f26-user-cannot-finish-checkout-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-37f26-user-cannot-finish-checkout-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -3861,12 +3861,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1114,
+                      "duration": 1110,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
                         "location": {
-                          "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                          "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                           "column": 24,
                           "line": 349
                         },
@@ -3875,11 +3875,11 @@
                       "errors": [
                         {
                           "location": {
-                            "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                            "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                             "column": 24,
                             "line": 349
                           },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts:349:24"
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24"
                         }
                       ],
                       "stdout": [
@@ -3889,22 +3889,22 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:04.901Z",
+                      "startTime": "2026-11-30T12:52:48.526Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit/test-failed-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit/test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit/error-context.md"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit/error-context.md"
                         }
                       ],
                       "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/tests/saucedemo.spec.ts",
+                        "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
                         "column": 24,
                         "line": 349
                       }
@@ -3913,7 +3913,7 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1398,
+                      "duration": 1359,
                       "errors": [],
                       "stdout": [
                         {
@@ -3922,18 +3922,18 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-28T14:29:06.404Z",
+                      "startTime": "2026-11-30T12:52:50.014Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit-retry1/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit-retry1/test-finished-1.png"
                         },
                         {
                           "name": "trace",
                           "contentType": "application/zip",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit-retry1/trace.zip"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-webkit-retry1/trace.zip"
                         }
                       ]
                     }
@@ -3971,13 +3971,13 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:07.991Z",
+                      "startTime": "2026-11-30T12:52:51.561Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/saucedemo-Feature-5-Person-37f26-user-cannot-finish-checkout-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-37f26-user-cannot-finish-checkout-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -4023,18 +4023,18 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 396,
+                      "duration": 541,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:58.694Z",
+                      "startTime": "2026-11-30T12:51:40.547Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/shopping-SauceDemo---Shopp-13b6b-d-user-and-add-item-to-cart-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/shopping-SauceDemo---Shopp-13b6b-d-user-and-add-item-to-cart-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -4068,13 +4068,13 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:27:59.104Z",
+                      "startTime": "2026-11-30T12:51:41.098Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/shopping-SauceDemo---Shopp-16737-heckout-flow-from-inventory-chromium/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/shopping-SauceDemo---Shopp-16737-heckout-flow-from-inventory-chromium/test-finished-1.png"
                         }
                       ]
                     }
@@ -4103,18 +4103,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 596,
+                      "duration": 590,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:30.604Z",
+                      "startTime": "2026-11-30T12:52:11.797Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/shopping-SauceDemo---Shopp-13b6b-d-user-and-add-item-to-cart-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/shopping-SauceDemo---Shopp-13b6b-d-user-and-add-item-to-cart-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -4143,18 +4143,18 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 840,
+                      "duration": 890,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:28:31.209Z",
+                      "startTime": "2026-11-30T12:52:12.395Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/shopping-SauceDemo---Shopp-16737-heckout-flow-from-inventory-firefox/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/shopping-SauceDemo---Shopp-16737-heckout-flow-from-inventory-firefox/test-finished-1.png"
                         }
                       ]
                     }
@@ -4183,18 +4183,18 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 823,
+                      "duration": 817,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:09.095Z",
+                      "startTime": "2026-11-30T12:52:52.664Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/shopping-SauceDemo---Shopp-13b6b-d-user-and-add-item-to-cart-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/shopping-SauceDemo---Shopp-13b6b-d-user-and-add-item-to-cart-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -4223,18 +4223,18 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 917,
+                      "duration": 911,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T14:29:09.933Z",
+                      "startTime": "2026-11-30T12:52:53.491Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwrite_autotests/Saucedemo_playwrite_autotests/test-results/shopping-SauceDemo---Shopp-16737-heckout-flow-from-inventory-webkit/test-finished-1.png"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/shopping-SauceDemo---Shopp-16737-heckout-flow-from-inventory-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -4254,8 +4254,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-28T14:27:30.230Z",
-    "duration": 100688.086,
+    "startTime": "2026-11-30T12:51:11.613Z",
+    "duration": 102854.27500000001,
     "expected": 84,
     "skipped": 0,
     "unexpected": 1,
