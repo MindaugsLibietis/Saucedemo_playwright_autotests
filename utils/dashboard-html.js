@@ -3,6 +3,12 @@
 
 const BROWSERS = ['chromium', 'firefox', 'webkit'];
 
+// Public Pages URL (trailing slash), used for absolute og:image / og:url link-preview tags.
+const SITE_URL = 'https://mindaugslibietis.github.io/Saucedemo_playwright_autotests/';
+const SITE_DESCRIPTION =
+  'Live CI dashboard for a Playwright + TypeScript end-to-end test suite of SauceDemo: ' +
+  'pass-rate history across Chromium, Firefox and WebKit, plus the full HTML report.';
+
 function buildDashboardHtml({ run, history, tests, failures, reportHref }) {
   // Escape '<' so test titles or error text can never close the <script> tag.
   const payload = JSON.stringify({ run, history, tests, failures, reportHref, browsers: BROWSERS })
@@ -14,6 +20,19 @@ function buildDashboardHtml({ run, history, tests, failures, reportHref }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SauceDemo Playwright – Test Dashboard</title>
+<meta name="description" content="${SITE_DESCRIPTION}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Link previews (LinkedIn, Slack, X). og:image must be an absolute URL. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE_URL}">
+<meta property="og:title" content="SauceDemo – End-to-End Test Suite (Playwright + TypeScript)">
+<meta property="og:description" content="${SITE_DESCRIPTION}">
+<meta property="og:image" content="${SITE_URL}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="SauceDemo end-to-end test suite: Playwright, TypeScript, GitHub Actions CI across Chromium, Firefox and WebKit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE_URL}og-image.png">
 <style>
   :root {
     color-scheme: light;
