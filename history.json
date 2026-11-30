@@ -43,5 +43,17 @@
     "branch": "main",
     "sha": "ea56426a96babaebc801b248610d80747be73393",
     "runUrl": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46422459862"
+  },
+  {
+    "timestamp": "2026-11-30T15:47:56.111Z",
+    "total": 87,
+    "passed": 84,
+    "failed": 1,
+    "flaky": 2,
+    "skipped": 0,
+    "durationSec": "107.60",
+    "branch": "main",
+    "sha": "0975af3a15ed28b917975a2791adc3578b4b4888",
+    "runUrl": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46453941771"
   }
 ]

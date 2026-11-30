@@ -6,7 +6,7 @@
 
 | Total Tests | Passed ✅ | Failed ❌ | Flaky ⚠️ | Skipped ⏭️ | Duration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **87** | 84 | 1 | 2 | 0 | 102.85s |
+| **87** | 84 | 1 | 2 | 0 | 107.60s |
 
 #### 🍕 Test Results Breakdown
 ```mermaid
@@ -22,7 +22,7 @@ pie title Test Pass Rate
 | **Total Tests** | 87 | 87 | 0 ➖ |
 | **Passed** ✅ | 84 | 84 | 0 ➖ |
 | **Failed** ❌ | 1 | 1 | 0 ➖ |
-| **Duration** ⏱️ | 100.69s | 102.85s | +2.16s 🟡 |
+| **Duration** ⏱️ | 102.85s | 107.60s | +4.75s 🟡 |
 
 #### 🧪 Test Actions Matrix (Ordered by Test Actions)
 
