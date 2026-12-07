@@ -20,7 +20,7 @@
       "ci": {
         "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/0975af3a15ed28b917975a2791adc3578b4b4888",
         "commitHash": "0975af3a15ed28b917975a2791adc3578b4b4888",
-        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46467811977"
+        "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/47873940680"
       },
       "gitCommit": {
         "shortHash": "0975af3",
@@ -51,7 +51,7 @@
           "ci": {
             "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/0975af3a15ed28b917975a2791adc3578b4b4888",
             "commitHash": "0975af3a15ed28b917975a2791adc3578b4b4888",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46467811977"
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/47873940680"
           },
           "gitCommit": {
             "shortHash": "0975af3",
@@ -89,7 +89,7 @@
           "ci": {
             "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/0975af3a15ed28b917975a2791adc3578b4b4888",
             "commitHash": "0975af3a15ed28b917975a2791adc3578b4b4888",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46467811977"
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/47873940680"
           },
           "gitCommit": {
             "shortHash": "0975af3",
@@ -127,7 +127,7 @@
           "ci": {
             "commitHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/commit/0975af3a15ed28b917975a2791adc3578b4b4888",
             "commitHash": "0975af3a15ed28b917975a2791adc3578b4b4888",
-            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/46467811977"
+            "buildHref": "https://github.com/MindaugsLibietis/Saucedemo_playwright_autotests/actions/runs/47873940680"
           },
           "gitCommit": {
             "shortHash": "0975af3",
@@ -217,12 +217,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 538,
+                      "duration": 501,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:27.885Z",
+                      "startTime": "2026-12-07T17:04:13.525Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -257,12 +257,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 356,
+                      "duration": 401,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:28.701Z",
+                      "startTime": "2026-12-07T17:04:14.241Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -297,12 +297,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 421,
+                      "duration": 407,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:29.073Z",
+                      "startTime": "2026-12-07T17:04:14.664Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -337,7 +337,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5423,
+                      "duration": 5391,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.title')\nExpected: \u001b[32m\"Products\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.title')\u001b[22m\n\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/login.spec.ts:65:31",
@@ -361,7 +361,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:29.508Z",
+                      "startTime": "2026-12-07T17:04:15.080Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -385,12 +385,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5636,
+                      "duration": 5481,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-30T16:58:35.383Z",
+                      "startTime": "2026-12-07T17:04:20.798Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -430,12 +430,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 483,
+                      "duration": 415,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:41.169Z",
+                      "startTime": "2026-12-07T17:04:26.405Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -470,12 +470,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 434,
+                      "duration": 1547,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:41.664Z",
+                      "startTime": "2026-12-07T17:04:26.844Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -507,15 +507,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1661,
+                      "duration": 1294,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:59.975Z",
+                      "startTime": "2026-12-07T17:04:44.851Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -547,15 +547,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 613,
+                      "duration": 580,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:02.524Z",
+                      "startTime": "2026-12-07T17:04:46.659Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -587,15 +587,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 664,
+                      "duration": 595,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:03.154Z",
+                      "startTime": "2026-12-07T17:04:47.249Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -627,15 +627,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5642,
+                      "duration": 5654,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:03.835Z",
+                      "startTime": "2026-12-07T17:04:47.854Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -667,15 +667,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 696,
+                      "duration": 724,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:09.489Z",
+                      "startTime": "2026-12-07T17:04:53.515Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -707,15 +707,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 704,
+                      "duration": 690,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:10.196Z",
+                      "startTime": "2026-12-07T17:04:54.246Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -747,15 +747,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5493,
+                      "duration": 1861,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:37.245Z",
+                      "startTime": "2026-12-07T17:05:18.615Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -787,15 +787,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 834,
+                      "duration": 688,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:43.384Z",
+                      "startTime": "2026-12-07T17:05:20.954Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -827,15 +827,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 819,
+                      "duration": 702,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:44.232Z",
+                      "startTime": "2026-12-07T17:05:21.650Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -867,15 +867,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5918,
+                      "duration": 5701,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:45.070Z",
+                      "startTime": "2026-12-07T17:05:22.363Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -907,15 +907,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 931,
+                      "duration": 694,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:51.006Z",
+                      "startTime": "2026-12-07T17:05:28.078Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -947,15 +947,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 981,
+                      "duration": 714,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:51.953Z",
+                      "startTime": "2026-12-07T17:05:28.786Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1007,7 +1007,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 619,
+                      "duration": 1466,
                       "errors": [],
                       "stdout": [
                         {
@@ -1016,7 +1016,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:42.120Z",
+                      "startTime": "2026-12-07T17:04:28.413Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1051,7 +1051,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 566,
+                      "duration": 449,
                       "errors": [],
                       "stdout": [
                         {
@@ -1060,7 +1060,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:42.754Z",
+                      "startTime": "2026-12-07T17:04:29.887Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1095,7 +1095,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 555,
+                      "duration": 460,
                       "errors": [],
                       "stdout": [
                         {
@@ -1104,7 +1104,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:43.336Z",
+                      "startTime": "2026-12-07T17:04:30.344Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1139,7 +1139,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 553,
+                      "duration": 526,
                       "errors": [],
                       "stdout": [
                         {
@@ -1148,7 +1148,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:43.906Z",
+                      "startTime": "2026-12-07T17:04:30.811Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1183,7 +1183,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 551,
+                      "duration": 444,
                       "errors": [],
                       "stdout": [
                         {
@@ -1192,7 +1192,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:44.473Z",
+                      "startTime": "2026-12-07T17:04:31.345Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1227,7 +1227,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 525,
+                      "duration": 504,
                       "errors": [],
                       "stdout": [
                         {
@@ -1236,7 +1236,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:45.038Z",
+                      "startTime": "2026-12-07T17:04:31.797Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1268,10 +1268,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 910,
+                      "duration": 880,
                       "errors": [],
                       "stdout": [
                         {
@@ -1280,7 +1280,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:10.921Z",
+                      "startTime": "2026-12-07T17:04:54.948Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1312,10 +1312,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1164,
+                      "duration": 824,
                       "errors": [],
                       "stdout": [
                         {
@@ -1324,7 +1324,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:11.844Z",
+                      "startTime": "2026-12-07T17:04:55.837Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1356,10 +1356,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 762,
+                      "duration": 1015,
                       "errors": [],
                       "stdout": [
                         {
@@ -1368,7 +1368,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:13.022Z",
+                      "startTime": "2026-12-07T17:04:56.670Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1400,10 +1400,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1959,
+                      "duration": 1612,
                       "errors": [],
                       "stdout": [
                         {
@@ -1412,7 +1412,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:13.800Z",
+                      "startTime": "2026-12-07T17:04:57.695Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1444,10 +1444,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1062,
+                      "duration": 927,
                       "errors": [],
                       "stdout": [
                         {
@@ -1456,7 +1456,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:15.773Z",
+                      "startTime": "2026-12-07T17:04:59.316Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1488,10 +1488,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 772,
+                      "duration": 713,
                       "errors": [],
                       "stdout": [
                         {
@@ -1500,7 +1500,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:16.851Z",
+                      "startTime": "2026-12-07T17:05:00.251Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1532,10 +1532,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1473,
+                      "duration": 1013,
                       "errors": [],
                       "stdout": [
                         {
@@ -1544,7 +1544,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:52.958Z",
+                      "startTime": "2026-12-07T17:05:29.523Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1576,10 +1576,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1368,
+                      "duration": 921,
                       "errors": [],
                       "stdout": [
                         {
@@ -1588,7 +1588,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:54.447Z",
+                      "startTime": "2026-12-07T17:05:30.547Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1620,10 +1620,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1347,
+                      "duration": 963,
                       "errors": [],
                       "stdout": [
                         {
@@ -1632,7 +1632,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:55.827Z",
+                      "startTime": "2026-12-07T17:05:31.476Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1664,10 +1664,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1364,
+                      "duration": 1042,
                       "errors": [],
                       "stdout": [
                         {
@@ -1676,7 +1676,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:57.192Z",
+                      "startTime": "2026-12-07T17:05:32.448Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1708,10 +1708,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1346,
+                      "duration": 940,
                       "errors": [],
                       "stdout": [
                         {
@@ -1720,7 +1720,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:58.572Z",
+                      "startTime": "2026-12-07T17:05:33.498Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1752,10 +1752,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1228,
+                      "duration": 930,
                       "errors": [],
                       "stdout": [
                         {
@@ -1764,7 +1764,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:59.935Z",
+                      "startTime": "2026-12-07T17:05:34.448Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1807,7 +1807,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 560,
+                      "duration": 510,
                       "errors": [],
                       "stdout": [
                         {
@@ -1816,7 +1816,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:45.583Z",
+                      "startTime": "2026-12-07T17:04:32.309Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1851,7 +1851,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 629,
+                      "duration": 507,
                       "errors": [],
                       "stdout": [
                         {
@@ -1860,7 +1860,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:46.163Z",
+                      "startTime": "2026-12-07T17:04:32.828Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1895,7 +1895,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 635,
+                      "duration": 601,
                       "errors": [],
                       "stdout": [
                         {
@@ -1904,7 +1904,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:46.803Z",
+                      "startTime": "2026-12-07T17:04:33.351Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1939,7 +1939,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 580,
+                      "duration": 541,
                       "errors": [],
                       "stdout": [
                         {
@@ -1948,7 +1948,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:47.450Z",
+                      "startTime": "2026-12-07T17:04:33.959Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1980,10 +1980,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 797,
+                      "duration": 721,
                       "errors": [],
                       "stdout": [
                         {
@@ -1992,7 +1992,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:17.637Z",
+                      "startTime": "2026-12-07T17:05:00.979Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2024,10 +2024,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 882,
+                      "duration": 809,
                       "errors": [],
                       "stdout": [
                         {
@@ -2036,7 +2036,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:18.448Z",
+                      "startTime": "2026-12-07T17:05:01.711Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2068,10 +2068,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 887,
+                      "duration": 813,
                       "errors": [],
                       "stdout": [
                         {
@@ -2080,7 +2080,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:19.348Z",
+                      "startTime": "2026-12-07T17:05:02.528Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2112,10 +2112,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 848,
+                      "duration": 764,
                       "errors": [],
                       "stdout": [
                         {
@@ -2124,7 +2124,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:20.248Z",
+                      "startTime": "2026-12-07T17:05:03.348Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2156,10 +2156,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1406,
+                      "duration": 971,
                       "errors": [],
                       "stdout": [
                         {
@@ -2168,7 +2168,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:01.190Z",
+                      "startTime": "2026-12-07T17:05:35.385Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2200,10 +2200,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1447,
+                      "duration": 1019,
                       "errors": [],
                       "stdout": [
                         {
@@ -2212,7 +2212,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:02.616Z",
+                      "startTime": "2026-12-07T17:05:36.362Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2244,10 +2244,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1586,
+                      "duration": 1138,
                       "errors": [],
                       "stdout": [
                         {
@@ -2256,7 +2256,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:04.075Z",
+                      "startTime": "2026-12-07T17:05:37.393Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2288,10 +2288,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1210,
+                      "duration": 905,
                       "errors": [],
                       "stdout": [
                         {
@@ -2300,7 +2300,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:05.672Z",
+                      "startTime": "2026-12-07T17:05:38.540Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2343,7 +2343,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 715,
+                      "duration": 672,
                       "errors": [],
                       "stdout": [
                         {
@@ -2352,7 +2352,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:48.044Z",
+                      "startTime": "2026-12-07T17:04:34.512Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2387,7 +2387,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 519,
+                      "duration": 1193,
                       "errors": [],
                       "stdout": [
                         {
@@ -2396,7 +2396,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:48.770Z",
+                      "startTime": "2026-12-07T17:04:35.193Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2431,7 +2431,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 643,
+                      "duration": 595,
                       "errors": [],
                       "stdout": [
                         {
@@ -2440,7 +2440,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:49.303Z",
+                      "startTime": "2026-12-07T17:04:36.393Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2475,7 +2475,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 666,
+                      "duration": 575,
                       "errors": [],
                       "stdout": [
                         {
@@ -2484,7 +2484,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:49.958Z",
+                      "startTime": "2026-12-07T17:04:36.996Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2519,7 +2519,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 654,
+                      "duration": 575,
                       "errors": [],
                       "stdout": [
                         {
@@ -2528,7 +2528,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:50.636Z",
+                      "startTime": "2026-12-07T17:04:37.578Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2563,7 +2563,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 579,
+                      "duration": 540,
                       "errors": [],
                       "stdout": [
                         {
@@ -2572,7 +2572,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:51.304Z",
+                      "startTime": "2026-12-07T17:04:38.162Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2607,7 +2607,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 775,
+                      "duration": 713,
                       "errors": [],
                       "stdout": [
                         {
@@ -2616,7 +2616,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:51.897Z",
+                      "startTime": "2026-12-07T17:04:38.708Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2648,10 +2648,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1050,
+                      "duration": 951,
                       "errors": [],
                       "stdout": [
                         {
@@ -2660,7 +2660,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:21.109Z",
+                      "startTime": "2026-12-07T17:05:04.120Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2692,10 +2692,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 799,
+                      "duration": 747,
                       "errors": [],
                       "stdout": [
                         {
@@ -2704,7 +2704,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:22.172Z",
+                      "startTime": "2026-12-07T17:05:05.078Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2736,10 +2736,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 963,
+                      "duration": 823,
                       "errors": [],
                       "stdout": [
                         {
@@ -2748,7 +2748,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:22.985Z",
+                      "startTime": "2026-12-07T17:05:05.831Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2780,10 +2780,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3579,
+                      "duration": 3056,
                       "errors": [],
                       "stdout": [
                         {
@@ -2792,7 +2792,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:23.960Z",
+                      "startTime": "2026-12-07T17:05:06.661Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2824,10 +2824,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1080,
+                      "duration": 1377,
                       "errors": [],
                       "stdout": [
                         {
@@ -2836,7 +2836,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:27.550Z",
+                      "startTime": "2026-12-07T17:05:09.725Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2868,10 +2868,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 904,
+                      "duration": 870,
                       "errors": [],
                       "stdout": [
                         {
@@ -2880,7 +2880,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:28.640Z",
+                      "startTime": "2026-12-07T17:05:11.109Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2912,10 +2912,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1128,
+                      "duration": 1045,
                       "errors": [],
                       "stdout": [
                         {
@@ -2924,7 +2924,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:29.555Z",
+                      "startTime": "2026-12-07T17:05:11.986Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -2956,10 +2956,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1338,
+                      "duration": 977,
                       "errors": [],
                       "stdout": [
                         {
@@ -2968,7 +2968,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:06.894Z",
+                      "startTime": "2026-12-07T17:05:39.451Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3000,10 +3000,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1098,
+                      "duration": 824,
                       "errors": [],
                       "stdout": [
                         {
@@ -3012,7 +3012,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:08.245Z",
+                      "startTime": "2026-12-07T17:05:40.436Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3044,10 +3044,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1274,
+                      "duration": 938,
                       "errors": [],
                       "stdout": [
                         {
@@ -3056,7 +3056,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:09.355Z",
+                      "startTime": "2026-12-07T17:05:41.267Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3088,10 +3088,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1288,
+                      "duration": 921,
                       "errors": [],
                       "stdout": [
                         {
@@ -3100,7 +3100,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:10.642Z",
+                      "startTime": "2026-12-07T17:05:42.213Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3132,10 +3132,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1259,
+                      "duration": 939,
                       "errors": [],
                       "stdout": [
                         {
@@ -3144,7 +3144,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:11.944Z",
+                      "startTime": "2026-12-07T17:05:43.140Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3176,10 +3176,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1182,
+                      "duration": 863,
                       "errors": [],
                       "stdout": [
                         {
@@ -3188,7 +3188,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:13.216Z",
+                      "startTime": "2026-12-07T17:05:44.087Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3220,10 +3220,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1660,
+                      "duration": 1162,
                       "errors": [],
                       "stdout": [
                         {
@@ -3232,7 +3232,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:14.413Z",
+                      "startTime": "2026-12-07T17:05:44.957Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3275,7 +3275,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 756,
+                      "duration": 628,
                       "errors": [],
                       "stdout": [
                         {
@@ -3284,7 +3284,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:52.684Z",
+                      "startTime": "2026-12-07T17:04:39.427Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3319,7 +3319,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 479,
+                      "duration": 435,
                       "errors": [],
                       "stdout": [
                         {
@@ -3328,7 +3328,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:53.456Z",
+                      "startTime": "2026-12-07T17:04:40.064Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3360,10 +3360,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1132,
+                      "duration": 980,
                       "errors": [],
                       "stdout": [
                         {
@@ -3372,7 +3372,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:30.697Z",
+                      "startTime": "2026-12-07T17:05:13.039Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3404,10 +3404,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 766,
+                      "duration": 700,
                       "errors": [],
                       "stdout": [
                         {
@@ -3416,7 +3416,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:31.844Z",
+                      "startTime": "2026-12-07T17:05:14.029Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3448,10 +3448,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1637,
+                      "duration": 1193,
                       "errors": [],
                       "stdout": [
                         {
@@ -3460,7 +3460,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:16.087Z",
+                      "startTime": "2026-12-07T17:05:46.130Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3492,10 +3492,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1116,
+                      "duration": 819,
                       "errors": [],
                       "stdout": [
                         {
@@ -3504,7 +3504,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:17.737Z",
+                      "startTime": "2026-12-07T17:05:47.331Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3533,7 +3533,7 @@
           "specs": [
             {
               "title": "Problem user image display issue",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -3547,7 +3547,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 527,
+                      "duration": 524,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3575,7 +3575,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:53.945Z",
+                      "startTime": "2026-12-07T17:04:40.506Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3598,114 +3598,33 @@
                     {
                       "workerIndex": 2,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 720,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
-                        "location": {
-                          "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
-                          "column": 24,
-                          "line": 349
-                        },
-                        "snippet": "\u001b[0m \u001b[90m 347 |\u001b[39m     \u001b[36mconst\u001b[39m imageCount \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m images\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m\n \u001b[90m 348 |\u001b[39m     \n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 349 |\u001b[39m     expect(imageCount)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 350 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m imageCount\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 351 |\u001b[39m       \u001b[36mconst\u001b[39m src \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m images\u001b[33m.\u001b[39mnth(i)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 352 |\u001b[39m       \u001b[90m// problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\u001b[39m\u001b[0m"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
-                            "column": 24,
-                            "line": 349
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 649,
+                      "errors": [],
                       "stdout": [
                         {
-                          "text": "[Screenshot captured] Saved last-step state to: screenshots/problem_user_image_display_issue_failed.png\n"
+                          "text": "[Screenshot captured] Saved last-step state to: screenshots/problem_user_image_display_issue_passed.png\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-30T16:58:54.946Z",
+                      "startTime": "2026-12-07T17:04:41.349Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/test-failed-1.png"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/error-context.md"
+                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/test-finished-1.png"
                         },
                         {
                           "name": "trace",
                           "contentType": "application/zip",
                           "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry1/trace.zip"
                         }
-                      ],
-                      "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
-                        "column": 24,
-                        "line": 349
-                      }
-                    },
-                    {
-                      "workerIndex": 3,
-                      "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 606,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
-                        "location": {
-                          "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
-                          "column": 24,
-                          "line": 349
-                        },
-                        "snippet": "\u001b[0m \u001b[90m 347 |\u001b[39m     \u001b[36mconst\u001b[39m imageCount \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m images\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m\n \u001b[90m 348 |\u001b[39m     \n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 349 |\u001b[39m     expect(imageCount)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 350 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m imageCount\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 351 |\u001b[39m       \u001b[36mconst\u001b[39m src \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m images\u001b[33m.\u001b[39mnth(i)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'src'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 352 |\u001b[39m       \u001b[90m// problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\u001b[39m\u001b[0m"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
-                            "column": 24,
-                            "line": 349
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  347 |     const imageCount = await images.count();\n  348 |     \n> 349 |     expect(imageCount).toBeGreaterThan(0);\n      |                        ^\n  350 |     for (let i = 0; i < imageCount; i++) {\n  351 |       const src = await images.nth(i).getAttribute('src');\n  352 |       // problem_user gets a broken image /static/media/sl-404.14f18ad3.jpg for all products\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24"
-                        }
-                      ],
-                      "stdout": [
-                        {
-                          "text": "[Screenshot captured] Saved last-step state to: screenshots/problem_user_image_display_issue_failed.png\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 2,
-                      "startTime": "2026-11-30T16:58:56.276Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry2/test-failed-1.png"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/test-results/saucedemo-Feature-5-Person-e8afa-em-user-image-display-issue-chromium-retry2/error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts",
-                        "column": 24,
-                        "line": 349
-                      }
+                      ]
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "flaky"
                 }
               ],
               "id": "c2625c6980b843532576-a55d067edaa572449353",
@@ -3726,10 +3645,10 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 4,
+                      "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 786,
+                      "duration": 1316,
                       "errors": [],
                       "stdout": [
                         {
@@ -3738,7 +3657,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:57.439Z",
+                      "startTime": "2026-12-07T17:04:42.116Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3770,10 +3689,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 744,
+                      "duration": 654,
                       "errors": [],
                       "stdout": [
                         {
@@ -3782,7 +3701,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:32.624Z",
+                      "startTime": "2026-12-07T17:05:14.737Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3814,10 +3733,10 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1047,
+                      "duration": 895,
                       "errors": [],
                       "stdout": [
                         {
@@ -3826,7 +3745,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:33.381Z",
+                      "startTime": "2026-12-07T17:05:15.400Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3858,10 +3777,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1378,
+                      "duration": 1010,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/runner/work/Saucedemo_playwright_autotests/Saucedemo_playwright_autotests/tests/saucedemo.spec.ts:349:24",
@@ -3889,7 +3808,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:18.866Z",
+                      "startTime": "2026-12-07T17:05:48.158Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3910,10 +3829,10 @@
                       }
                     },
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1721,
+                      "duration": 1304,
                       "errors": [],
                       "stdout": [
                         {
@@ -3922,7 +3841,7 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-11-30T17:00:20.727Z",
+                      "startTime": "2026-12-07T17:05:49.499Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -3959,10 +3878,10 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1390,
+                      "duration": 1007,
                       "errors": [],
                       "stdout": [
                         {
@@ -3971,7 +3890,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:22.665Z",
+                      "startTime": "2026-12-07T17:05:50.957Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4020,15 +3939,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 4,
+                      "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 491,
+                      "duration": 479,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:58.351Z",
+                      "startTime": "2026-12-07T17:04:43.442Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4060,15 +3979,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 4,
+                      "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 657,
+                      "duration": 612,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:58:58.865Z",
+                      "startTime": "2026-12-07T17:04:43.938Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4100,15 +4019,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 744,
+                      "duration": 658,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:34.440Z",
+                      "startTime": "2026-12-07T17:05:16.303Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4140,15 +4059,15 @@
                   "projectName": "firefox",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1153,
+                      "duration": 1003,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:59:35.198Z",
+                      "startTime": "2026-12-07T17:05:16.968Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4180,15 +4099,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 999,
+                      "duration": 772,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:24.070Z",
+                      "startTime": "2026-12-07T17:05:51.974Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4220,15 +4139,15 @@
                   "projectName": "webkit",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1202,
+                      "duration": 900,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T17:00:25.083Z",
+                      "startTime": "2026-12-07T17:05:52.752Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -4254,11 +4173,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-30T16:58:27.264Z",
-    "duration": 119109.15000000001,
+    "startTime": "2026-12-07T17:04:13.118Z",
+    "duration": 100614.499,
     "expected": 84,
     "skipped": 0,
-    "unexpected": 1,
-    "flaky": 2
+    "unexpected": 0,
+    "flaky": 3
   }
 }

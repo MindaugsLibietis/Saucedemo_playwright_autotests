@@ -1,19 +1,18 @@
 ### 🎭 Playwright Test Run Summary
 
-* **Run Status:** ❌ FAILED
+* **Run Status:** ✅ PASSED
 * **Triggered by:** `MindaugsLibietis` on `main`
 * 🔗 **[View Live HTML Report with Screenshots](https://MindaugsLibietis.github.io/Saucedemo_playwright_autotests/)**
 
 | Total Tests | Passed ✅ | Failed ❌ | Flaky ⚠️ | Skipped ⏭️ | Duration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **87** | 84 | 1 | 2 | 0 | 119.11s |
+| **87** | 84 | 0 | 3 | 0 | 100.61s |
 
 #### 🍕 Test Results Breakdown
 ```mermaid
 pie title Test Pass Rate
     "Passed ✅" : 84
-    "Failed ❌" : 1
-    "Flaky ⚠️" : 2
+    "Flaky ⚠️" : 3
 ```
 
 #### 📊 Trend vs Previous Run
@@ -21,8 +20,8 @@ pie title Test Pass Rate
 | :--- | :---: | :---: | :---: |
 | **Total Tests** | 87 | 87 | 0 ➖ |
 | **Passed** ✅ | 84 | 84 | 0 ➖ |
-| **Failed** ❌ | 1 | 1 | 0 ➖ |
-| **Duration** ⏱️ | 107.60s | 119.11s | +11.51s 🟡 |
+| **Failed** ❌ | 1 | 0 | -1 🟢 |
+| **Duration** ⏱️ | 119.11s | 100.61s | -18.50s 🟢 |
 
 #### 🧪 Test Actions Matrix (Ordered by Test Actions)
 
@@ -53,7 +52,7 @@ pie title Test Pass Rate
 | **saucedemo.spec.ts › Feature 3: Checkout Process**<br/>Cancel checkout at Overview step | ✅ | ✅ | ✅ |
 | **saucedemo.spec.ts › Feature 4: Application Menu & State**<br/>Reset App State clears the cart | ✅ | ✅ | ✅ |
 | **saucedemo.spec.ts › Feature 4: Application Menu & State**<br/>Log out from side menu | ✅ | ✅ | ✅ |
-| **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Problem user image display issue | ❌ | ✅ | ⚠️ |
+| **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Problem user image display issue | ⚠️ | ✅ | ⚠️ |
 | **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Error user cannot finish checkout | ✅ | ✅ | ✅ |
 | **shopping.spec.ts › SauceDemo - Shopping & Checkout Flow Tests**<br/>should login as standard_user and add item to cart | ✅ | ✅ | ✅ |
 | **shopping.spec.ts › SauceDemo - Shopping & Checkout Flow Tests**<br/>should complete standard user checkout flow from inventory | ✅ | ✅ | ✅ |
@@ -83,14 +82,6 @@ Call log:
 <summary><b>2. [chromium] saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
 
 ```
-Error: expect(received).toBeGreaterThan(expected)
-
-Expected: > 0
-Received:   0
-Error: expect(received).toBeGreaterThan(expected)
-
-Expected: > 0
-Received:   0
 Error: expect(received).toBeGreaterThan(expected)
 
 Expected: > 0
