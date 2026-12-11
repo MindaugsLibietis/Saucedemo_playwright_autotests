@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../page-objects/LoginPage';
+import { meta } from '../utils/test-meta';
 
 test.describe('SauceDemo - Login Tests', () => {
   
-  test('should login successfully as standard_user', async ({ page }) => {
+  test('should login successfully as standard_user', meta({ req: ['REQ-LOG-01'], risk: ['RISK-03'], covers: ['login.valid'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
@@ -19,7 +20,7 @@ test.describe('SauceDemo - Login Tests', () => {
     await expect(headerTitle).toHaveText('Products');
   });
 
-  test('should not be able to login with locked_out_user', async ({ page }) => {
+  test('should not be able to login with locked_out_user', meta({ req: ['REQ-LOG-02'], risk: ['RISK-04'], covers: ['login.locked'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
@@ -33,7 +34,7 @@ test.describe('SauceDemo - Login Tests', () => {
     await expect(errorMessage).toHaveText('Epic sadface: Sorry, this user has been locked out.');
   });
 
-  test('should login successfully as problem_user', async ({ page }) => {
+  test('should login successfully as problem_user', meta({ req: ['REQ-LOG-01'], risk: ['RISK-03'], covers: ['login.valid', 'persona.problem'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
@@ -49,7 +50,7 @@ test.describe('SauceDemo - Login Tests', () => {
     await expect(headerTitle).toHaveText('Products');
   });
 
-  test('should login successfully as performance_glitch_user', async ({ page }) => {
+  test('should login successfully as performance_glitch_user', meta({ req: ['REQ-LOG-01'], risk: ['RISK-03'], covers: ['login.valid', 'persona.performance'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
@@ -65,7 +66,7 @@ test.describe('SauceDemo - Login Tests', () => {
     await expect(headerTitle).toHaveText('Products');
   });
 
-  test('should login successfully as error_user', async ({ page }) => {
+  test('should login successfully as error_user', meta({ req: ['REQ-LOG-01'], risk: ['RISK-03'], covers: ['login.valid', 'persona.error'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
@@ -81,7 +82,7 @@ test.describe('SauceDemo - Login Tests', () => {
     await expect(headerTitle).toHaveText('Products');
   });
 
-  test('should login successfully as visual_user', async ({ page }) => {
+  test('should login successfully as visual_user', meta({ req: ['REQ-LOG-01'], risk: ['RISK-03'], covers: ['login.valid', 'persona.visual'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 

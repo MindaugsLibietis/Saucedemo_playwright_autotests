@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
-const { buildDashboardHtml } = require('./dashboard-html');
+const { buildDashboardHtml, BROWSERS } = require('./dashboard-html');
+const { buildPlanning } = require('./planning');
 
 // How many past runs the dashboard trend keeps.
 const HISTORY_LIMIT = 20;
@@ -247,7 +248,9 @@ ${cleanError}
     history: newHistory,
     tests: dashboardTests,
     failures: dashboardFailures,
-    reportHref: process.env.DASHBOARD_REPORT_HREF || 'report/index.html'
+    reportHref: process.env.DASHBOARD_REPORT_HREF || 'report/index.html',
+    // ISTQB estimation & prioritization; null (section hidden) if it cannot be computed.
+    planning: buildPlanning({ report: data, history: newHistory, browsers: BROWSERS.length })
   });
   fs.writeFileSync(dashboardPath, html, 'utf8');
   console.log('Dashboard successfully created at ' + dashboardPath);

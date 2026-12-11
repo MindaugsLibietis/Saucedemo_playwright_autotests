@@ -3,10 +3,11 @@ import { LoginPage } from '../page-objects/LoginPage';
 import { InventoryPage } from '../page-objects/InventoryPage';
 import { CartPage } from '../page-objects/CartPage';
 import { CheckoutPage } from '../page-objects/CheckoutPage';
+import { meta } from '../utils/test-meta';
 
 test.describe('SauceDemo - Shopping & Checkout Flow Tests', () => {
 
-  test('should login as standard_user and add item to cart', async ({ page }) => {
+  test('should login as standard_user and add item to cart', meta({ req: ['REQ-CART-01'], risk: ['RISK-05'], covers: ['inventory.add', 'cart.badge'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
     
@@ -21,7 +22,7 @@ test.describe('SauceDemo - Shopping & Checkout Flow Tests', () => {
     await expect(inventoryPage.cartBadge).toHaveText('1');
   });
 
-  test('should complete standard user checkout flow from inventory', async ({ page }) => {
+  test('should complete standard user checkout flow from inventory', meta({ req: ['REQ-CHK-01'], risk: ['RISK-01'], covers: ['inventory.add', 'cart.contents', 'checkout.info', 'checkout.finish'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
     

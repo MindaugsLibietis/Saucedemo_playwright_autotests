@@ -3,6 +3,7 @@ import { LoginPage } from '../page-objects/LoginPage';
 import { InventoryPage } from '../page-objects/InventoryPage';
 import { CartPage } from '../page-objects/CartPage';
 import { CheckoutPage } from '../page-objects/CheckoutPage';
+import { meta } from '../utils/test-meta';
 
 /**
  * CUSTOM SCREENSHOT FUNCTIONALITY:
@@ -28,7 +29,7 @@ test.describe('Feature 1: Inventory & Product Sorting', () => {
     await expect(page).toHaveURL(/.*inventory.html/);
   });
 
-  test('View product list default state', async ({ page }) => {
+  test('View product list default state', meta({ req: ['REQ-INV-01'], risk: ['RISK-07'], covers: ['inventory.list', 'inventory.images'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
     
     // Then I should see 6 products displayed on the inventory page
@@ -53,7 +54,7 @@ test.describe('Feature 1: Inventory & Product Sorting', () => {
   ];
 
   for (const { option, expectedFirst, label } of sortOptions) {
-    test(`Sort products by different criteria - ${label}`, async ({ page }) => {
+    test(`Sort products by different criteria - ${label}`, meta({ req: ['REQ-INV-02'], risk: ['RISK-08'], covers: [option === 'az' || option === 'za' ? 'inventory.sort-name' : 'inventory.sort-price'] }), async ({ page }) => {
       const inventoryPage = new InventoryPage(page);
       
       // When I select the sort option
@@ -65,7 +66,7 @@ test.describe('Feature 1: Inventory & Product Sorting', () => {
     });
   }
 
-  test('Navigate to Product Details Page', async ({ page }) => {
+  test('Navigate to Product Details Page', meta({ req: ['REQ-INV-03'], risk: ['RISK-07'], covers: ['details.view'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // When I click on the product title "Sauce Labs Backpack"
@@ -88,7 +89,7 @@ test.describe('Feature 2: Shopping Cart Management', () => {
     await loginPage.loginAs('standard');
   });
 
-  test('Add items to cart from Inventory page', async ({ page }) => {
+  test('Add items to cart from Inventory page', meta({ req: ['REQ-CART-01'], risk: ['RISK-05'], covers: ['inventory.add', 'cart.badge'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // When I click "Add to cart" for "Sauce Labs Backpack"
@@ -102,7 +103,7 @@ test.describe('Feature 2: Shopping Cart Management', () => {
     await expect(button).toHaveText('Remove');
   });
 
-  test('Remove item from cart on Inventory page', async ({ page }) => {
+  test('Remove item from cart on Inventory page', meta({ req: ['REQ-CART-01'], risk: ['RISK-05'], covers: ['inventory.add', 'inventory.remove', 'cart.badge'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // Given I have "Sauce Labs Backpack" in my cart
@@ -120,7 +121,7 @@ test.describe('Feature 2: Shopping Cart Management', () => {
     await expect(button).toHaveText('Add to cart');
   });
 
-  test('Add and remove items from Product Details page', async ({ page }) => {
+  test('Add and remove items from Product Details page', meta({ req: ['REQ-CART-01'], risk: ['RISK-05'], covers: ['details.view', 'details.add-remove', 'cart.badge'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // Given I am on the details page for "Sauce Labs Bike Light"
@@ -142,7 +143,7 @@ test.describe('Feature 2: Shopping Cart Management', () => {
     await expect(inventoryPage.cartBadge).not.toBeVisible();
   });
 
-  test('Verify cart contents', async ({ page }) => {
+  test('Verify cart contents', meta({ req: ['REQ-CART-02'], risk: ['RISK-05', 'RISK-02'], covers: ['inventory.add', 'cart.contents'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // Given I have added "Sauce Labs Backpack" and "Sauce Labs Bike Light" to my cart
@@ -171,7 +172,7 @@ test.describe('Feature 3: Checkout Process', () => {
     await loginPage.loginAs('standard');
   });
 
-  test('Complete full successful checkout (Happy Path)', async ({ page }) => {
+  test('Complete full successful checkout (Happy Path)', meta({ req: ['REQ-CHK-01'], risk: ['RISK-01', 'RISK-02'], covers: ['inventory.add', 'cart.contents', 'checkout.info', 'checkout.totals', 'checkout.finish'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // Given I have "Sauce Labs Backpack" in my cart
@@ -203,7 +204,7 @@ test.describe('Feature 3: Checkout Process', () => {
     await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
   });
 
-  test('Attempt checkout with an empty cart', async ({ page }) => {
+  test('Attempt checkout with an empty cart', meta({ req: ['REQ-CHK-04'], risk: ['RISK-06'], covers: ['checkout.info'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // Given my cart is empty
@@ -229,7 +230,7 @@ test.describe('Feature 3: Checkout Process', () => {
   ];
 
   for (const { firstName, lastName, zip, expectedError } of validationErrors) {
-    test(`Checkout form validation errors - ${expectedError}`, async ({ page }) => {
+    test(`Checkout form validation errors - ${expectedError}`, meta({ req: ['REQ-CHK-02'], risk: ['RISK-06'], covers: ['checkout.info', 'checkout.validation'] }), async ({ page }) => {
       const inventoryPage = new InventoryPage(page);
       await inventoryPage.addItemToCart('Sauce Labs Backpack');
       await inventoryPage.goToCart();
@@ -248,7 +249,7 @@ test.describe('Feature 3: Checkout Process', () => {
     });
   }
 
-  test('Cancel checkout at Information step', async ({ page }) => {
+  test('Cancel checkout at Information step', meta({ req: ['REQ-CHK-03'], covers: ['checkout.cancel-info'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
     await inventoryPage.addItemToCart('Sauce Labs Backpack');
     await inventoryPage.goToCart();
@@ -265,7 +266,7 @@ test.describe('Feature 3: Checkout Process', () => {
     await expect(page).toHaveURL(/.*cart.html/);
   });
 
-  test('Cancel checkout at Overview step', async ({ page }) => {
+  test('Cancel checkout at Overview step', meta({ req: ['REQ-CHK-03'], covers: ['checkout.info', 'checkout.cancel-overview'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
     await inventoryPage.addItemToCart('Sauce Labs Backpack');
     await inventoryPage.goToCart();
@@ -293,7 +294,7 @@ test.describe('Feature 4: Application Menu & State', () => {
     await loginPage.loginAs('standard');
   });
 
-  test('Reset App State clears the cart', async ({ page }) => {
+  test('Reset App State clears the cart', meta({ req: ['REQ-MENU-01'], risk: ['RISK-09'], covers: ['inventory.add', 'cart.badge', 'menu.reset'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // Given I have 2 items in my cart
@@ -318,7 +319,7 @@ test.describe('Feature 4: Application Menu & State', () => {
     await expect(addBackpack).toHaveText('Add to cart');
   });
 
-  test('Log out from side menu', async ({ page }) => {
+  test('Log out from side menu', meta({ req: ['REQ-MENU-02'], risk: ['RISK-09'], covers: ['menu.logout'] }), async ({ page }) => {
     const inventoryPage = new InventoryPage(page);
 
     // When I open the menu side panel
@@ -334,7 +335,7 @@ test.describe('Feature 4: Application Menu & State', () => {
 });
 
 test.describe('Feature 5: Persona Specific Bugs & Edge Cases', () => {
-  test('Problem user image display issue', async ({ page }) => {
+  test('Problem user image display issue', meta({ req: ['REQ-PER-01'], risk: ['RISK-07'], covers: ['persona.problem', 'inventory.images'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
@@ -354,7 +355,7 @@ test.describe('Feature 5: Persona Specific Bugs & Edge Cases', () => {
     }
   });
 
-  test('Error user cannot finish checkout', async ({ page }) => {
+  test('Error user cannot finish checkout', meta({ req: ['REQ-PER-01'], risk: ['RISK-01'], covers: ['persona.error', 'checkout.info'] }), async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 
