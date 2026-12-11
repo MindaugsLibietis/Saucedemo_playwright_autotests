@@ -1,17 +1,18 @@
 ### 🎭 Playwright Test Run Summary
 
-* **Run Status:** ✅ PASSED
+* **Run Status:** ❌ FAILED
 * **Triggered by:** `MindaugsLibietis` on `main`
 * 🔗 **[View Live HTML Report with Screenshots](https://MindaugsLibietis.github.io/Saucedemo_playwright_autotests/)**
 
 | Total Tests | Passed ✅ | Failed ❌ | Flaky ⚠️ | Skipped ⏭️ | Duration |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **87** | 84 | 0 | 3 | 0 | 100.61s |
+| **87** | 83 | 1 | 3 | 0 | 124.08s |
 
 #### 🍕 Test Results Breakdown
 ```mermaid
 pie title Test Pass Rate
-    "Passed ✅" : 84
+    "Passed ✅" : 83
+    "Failed ❌" : 1
     "Flaky ⚠️" : 3
 ```
 
@@ -19,9 +20,9 @@ pie title Test Pass Rate
 | Metric | Previous | Current | Difference |
 | :--- | :---: | :---: | :---: |
 | **Total Tests** | 87 | 87 | 0 ➖ |
-| **Passed** ✅ | 84 | 84 | 0 ➖ |
-| **Failed** ❌ | 1 | 0 | -1 🟢 |
-| **Duration** ⏱️ | 119.11s | 100.61s | -18.50s 🟢 |
+| **Passed** ✅ | 84 | 83 | -1 🔴 |
+| **Failed** ❌ | 0 | 1 | +1 🔴 |
+| **Duration** ⏱️ | 100.61s | 124.08s | +23.47s 🟡 |
 
 #### 🧪 Test Actions Matrix (Ordered by Test Actions)
 
@@ -52,7 +53,7 @@ pie title Test Pass Rate
 | **saucedemo.spec.ts › Feature 3: Checkout Process**<br/>Cancel checkout at Overview step | ✅ | ✅ | ✅ |
 | **saucedemo.spec.ts › Feature 4: Application Menu & State**<br/>Reset App State clears the cart | ✅ | ✅ | ✅ |
 | **saucedemo.spec.ts › Feature 4: Application Menu & State**<br/>Log out from side menu | ✅ | ✅ | ✅ |
-| **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Problem user image display issue | ⚠️ | ✅ | ⚠️ |
+| **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Problem user image display issue | ❌ | ⚠️ | ⚠️ |
 | **saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases**<br/>Error user cannot finish checkout | ✅ | ✅ | ✅ |
 | **shopping.spec.ts › SauceDemo - Shopping & Checkout Flow Tests**<br/>should login as standard_user and add item to cart | ✅ | ✅ | ✅ |
 | **shopping.spec.ts › SauceDemo - Shopping & Checkout Flow Tests**<br/>should complete standard user checkout flow from inventory | ✅ | ✅ | ✅ |
@@ -86,12 +87,32 @@ Error: expect(received).toBeGreaterThan(expected)
 
 Expected: > 0
 Received:   0
+Error: expect(received).toBeGreaterThan(expected)
+
+Expected: > 0
+Received:   0
+Error: expect(received).toBeGreaterThan(expected)
+
+Expected: > 0
+Received:   0
 ```
 
 </details>
 
 <details>
-<summary><b>3. [webkit] saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
+<summary><b>3. [firefox] saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
+
+```
+Error: expect(received).toBeGreaterThan(expected)
+
+Expected: > 0
+Received:   0
+```
+
+</details>
+
+<details>
+<summary><b>4. [webkit] saucedemo.spec.ts › Feature 5: Persona Specific Bugs & Edge Cases > Problem user image display issue</b></summary>
 
 ```
 Error: expect(received).toBeGreaterThan(expected)
