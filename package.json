@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "plan": "node utils/plan.js",
+    "test:risk-high": "node utils/plan.js --run risk=high",
+    "test:must": "node utils/plan.js --run req=Must"
   },
   "keywords": [],
   "author": "",
